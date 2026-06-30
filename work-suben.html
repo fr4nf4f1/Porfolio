@@ -22,7 +22,7 @@ nav{
   position:fixed;top:0;left:0;right:0;z-index:999;
   padding:24px var(--side-pad);
   display:flex;align-items:center;justify-content:space-between;
-  transition:background .4s;background:var(--black);
+  transition:background .4s;
 }
 nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(26,86,255,.12)}
 .nav-logo{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.15em;
@@ -433,12 +433,12 @@ p, span, a, input, textarea,
 <div id="progress"><div id="pf"></div></div>
 
 <nav id="nav">
-  <a class="nav-logo logo-glitch-constant" href="index.html">
-    <img src="Logo.png" alt="Francisco Fafian" style="height:46px;width:auto;filter:brightness(0) invert(1)">
+  <a class="nav-logo" href="index.html">
+    <img class="logo-glitch-constant" src="Logo.png" alt="Francisco Fafian" style="height:46px;width:auto;filter:brightness(0) invert(1)">
   </a>
 </nav>
 
-<div style="position:fixed;top:0;right:var(--side-pad);z-index:500;display:flex;align-items:center;gap:24px;height:94px;">
+<div style="position:fixed;top:0;right:var(--side-pad);z-index:1000;display:flex;align-items:center;gap:24px;height:94px;">
   <a href="index.html#works-index" style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7070a0;text-decoration:none;transition:color .3s;" onmouseover="this.style.color='#f0f0f0'" onmouseout="this.style.color='#7070a0'">Proyectos</a>
   <a href="index.html#contact" style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7070a0;text-decoration:none;transition:color .3s;" onmouseover="this.style.color='#f0f0f0'" onmouseout="this.style.color='#7070a0'">Contactame</a>
 </div>
