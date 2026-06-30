@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>STARBOY — Francisco Fafian</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Barlow+Condensed:ital,wght@0,700;0,900;1,900&family=Barlow:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a56ff;--blue-l:#4d7fff;--blue-d:#0a2ecc;
+  --cyan:#00d4ff;--white:#f0f0f0;--black:#060608;
+  --gray:#0d0d14;--gray2:#13131e;--gray3:#1e1e2e;--text-m:#7070a0;
+  --fs-hero:clamp(60px,12vw,140px);--fs-big:clamp(40px,7vw,90px);
+  --fs-label:clamp(10px,1.2vw,12px);
+  --side-pad: clamp(24px, 8vw, 120px);
+}
+html{scroll-behavior:smooth;background:var(--black)}
+body{font-family:'Barlow',sans-serif;color:var(--white);overflow-x:hidden}
+#progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:999;background:var(--gray3)}
+#pf{height:100%;width:0%;background:linear-gradient(to right,var(--blue),var(--cyan));transition:width .1s linear}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  padding:24px var(--side-pad);
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s;background:var(--black);
+}
+nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(26,86,255,.12)}
+.nav-logo{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.15em;
+  color:var(--white);text-decoration:none;display:flex;align-items:center;gap:24px;}
+.nav-logo::before{content:'';width:20px;height:1px;background:var(--blue)}
+.sec-label{font-family:'Space Mono',monospace;font-size:11px;
+  letter-spacing:.3em;color:var(--blue);text-transform:uppercase;
+  display:flex;align-items:center;gap:12px;}
+.sec-label::before{content:'';width:32px;height:1px;background:var(--blue)}
+.fu{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.fu.on{opacity:1;transform:translateY(0)}
+.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text-m);background:var(--gray2);padding:5px 10px;
+  border:1px solid rgba(255,255,255,.06);}
+
+.work-page{
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  padding-top:94px;
+  margin-left:clamp(280px,38%,480px);
+}
+.w-hero{
+  margin-left:0;
+  display:flex;
+  align-items:flex-start;
+  min-height:calc(100svh - 94px);
+  border-bottom:1px solid var(--gray3);
+}
+.ip{
+  width:clamp(280px,38%,480px);flex-shrink:0;
+  position:fixed;
+  top:94px;
+  left:0;
+  height:calc(100svh - 94px);
+  overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(40px,5vw,80px) clamp(20px,3vw,56px) clamp(40px,5vw,80px) var(--side-pad);
+  background:var(--gray);border-right:1px solid var(--gray3);
+  z-index:10;
+}
+.ip::before{
+  content:attr(data-n);position:absolute;bottom:-.1em;left:-.05em;
+  font-family:'Barlow Condensed',sans-serif;font-size:clamp(120px,20vw,220px);font-weight:900;
+  color:transparent;-webkit-text-stroke:1px rgba(26,86,255,.07);line-height:1;pointer-events:none;z-index:0;
+}
+.ip-in{position:relative;z-index:2}
+.w-idx{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.25em;color:var(--blue);
+  margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.w-idx::after{content:'';flex:1;height:1px;background:var(--blue);opacity:.25;max-width:60px}
+.w-type{display:inline-block;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--blue);border:1px solid rgba(26,86,255,.35);padding:4px 12px;margin-bottom:20px}
+.w-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(36px,4.5vw,62px);font-weight:900;
+  text-transform:uppercase;line-height:.95;color:var(--white);margin-bottom:16px}
+.w-title .l2{-webkit-text-stroke:none;color:var(--white)}
+.w-desc{font-size:clamp(13px,1.3vw,15px);line-height:1.75;color:var(--text-m);margin-bottom:20px}
+.h-highlight {
+  border-bottom: 2px solid var(--blue-l);
+  color: var(--white);
+  padding-bottom: 1px;
+  font-weight: 700 !important;
+  text-shadow: 0 0 8px rgba(77, 127, 255, 0.4);
+}
+.w-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+.inspo{border-top:1px solid var(--gray3);padding-top:16px}
+.inspo-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.3em;
+  color:rgba(26,86,255,.6);text-transform:uppercase;margin-bottom:8px}
+.inspo-txt{font-size:13px;line-height:1.65;color:rgba(112,112,160,.85);
+  font-style:italic;border-left:2px solid var(--blue-d);padding-left:14px}
+.inspo-ref-img {display: block; margin-top: 14px; width: 100%; height: auto; object-fit: contain;
+  object-position: top; opacity: .75; border: 1px solid rgba(255,255,255,.08)}
+.wp{
+  flex:1;position:relative;overflow:hidden;background:var(--black);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(20px,3vw,48px) var(--side-pad) clamp(20px,3vw,48px) clamp(20px,3vw,48px);
+  min-height:calc(100svh - 94px);
+}
+.c-tl{position:absolute;top:-8px;left:-8px;width:22px;height:22px;
+  border-top:1px solid var(--blue);border-left:1px solid var(--blue);z-index:3;pointer-events:none}
+.c-br{position:absolute;bottom:-8px;right:-8px;width:22px;height:22px;
+  border-bottom:1px solid var(--blue);border-right:1px solid var(--blue);z-index:3;pointer-events:none}
+.pdiv{position:absolute;top:0;bottom:0;left:0;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--blue),transparent);opacity:.35;z-index:5}
+.wp-container{position:relative;display:inline-block;max-width:100%;}
+.wp img{max-width:100%;max-height:80svh;object-fit:contain;display:block;border-radius:8px;}
+
+.page-nav{display:flex;align-items:center;justify-content:space-between;
+  padding:clamp(32px,4vw,56px) var(--side-pad);
+  border-top:1px solid var(--gray3);flex-wrap:wrap;gap:16px}
+.page-nav a{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--text-m);text-decoration:none;
+  display:flex;align-items:center;gap:10px;transition:color .3s}
+.page-nav a:hover{color:var(--white)}
+.pn-home{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--text-m);text-decoration:none;
+  border:1px solid var(--gray3);padding:10px 16px;transition:all .3s}
+.pn-home:hover{color:var(--white);border-color:var(--blue)}
+.ft-bar {
+  position: relative;
+  z-index: 20;
+  background: var(--black);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid var(--gray3);
+  padding: 24px var(--side-pad);
+}
+.ft-c {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .15em;
+  color: rgba(112,112,160,.35);
+}
+@media(max-width:768px){
+  .work-page{margin-left:0}
+  .w-hero{flex-direction:column;min-height:auto}
+  .ip{
+    position:relative;
+    top:auto;
+    left:auto;
+    width:100%;
+    height:auto;
+    border-right:none;
+    border-bottom:1px solid var(--gray3);
+    padding: 40px var(--side-pad);
+  }
+  .wp{min-height:50vw; padding: 30px var(--side-pad); }
+  .inspo-ref-img {
+    max-width: 200px !important;
+  }
+}
+
+.desc-veil{position:fixed;inset:0;z-index:9999;background:rgba(6,6,8,.93);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(16px,4vw,48px);transition:opacity .6s ease,visibility .6s}
+.desc-veil.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.dv-inner{max-width:600px;width:100%;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);
+  padding:clamp(28px,4vw,52px);position:relative}
+.dv-bg{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:.07;filter:saturate(.2);z-index:0}
+.dv-content{position:relative;z-index:2}
+.dv-tag{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.3em;
+  color:var(--blue);text-transform:uppercase;margin-bottom:14px}
+.dv-title{font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(36px,6vw,72px);font-weight:900;text-transform:uppercase;
+  line-height:.9;color:var(--white);margin-bottom:20px}
+.dv-title .l2{-webkit-text-stroke:none;color:var(--white)}
+.dv-text{font-size:clamp(13px,1.3vw,15px);line-height:1.8;color:rgba(200,200,230,.8);margin-bottom:28px}
+.dv-btn{display:inline-flex;align-items:center;gap:12px;
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--white);
+  background:var(--blue);border:none;padding:14px 28px;cursor:pointer;transition:background .3s}
+.dv-btn:hover{background:var(--blue-l)}
+
+* {
+  font-family: 'Nunito', sans-serif !important;
+}
+h1, h2, h3, h4, h5, h6,
+.h-name,
+.idx-heading,
+.ir-n,
+.ir-t,
+.ct-big,
+#contact::before,
+.sec-label,
+.h-tag,
+.nav-links a,
+.nav-cv-btn,
+.nav-logo,
+.w-title,
+.w-idx,
+.w-type,
+.inspo-lbl,
+.tag,
+.nav-back,
+.sec-title,
+.p-label,
+.p-title,
+.p-number,
+.ft-c,
+.sidebar-toggle,
+.playlist-title,
+.playlist-num,
+.playlist-track-name,
+.playlist-track-duration,
+.dv-tag,
+.dv-title,
+.dv-btn,
+.pn-home,
+.pn-box,
+.pn-free .sub,
+.pn-free .title {
+  font-weight: 700 !important;
+}
+p, span, a, input, textarea,
+.h-desc,
+.ir-type,
+.ft-c,
+.desc-txt,
+.dv-text,
+.w-desc,
+.inspo-txt {
+  font-weight: 400 !important;
+}
+
+/* Constant Logo Glitch Animation */
+.logo-glitch-constant {
+  display: inline-block;
+  position: relative;
+  animation: logo-glitch-anim 3s steps(2) infinite;
+}
+@keyframes logo-glitch-anim {
+  0%, 90%, 100% { transform: translate(0, 0) skew(0deg); filter: brightness(0) invert(1); }
+  91% { transform: translate(-1.5px, 1.5px) skew(-1deg); filter: brightness(0) invert(1) drop-shadow(1px 0 var(--cyan)) drop-shadow(-1px 0 var(--blue)); }
+  92% { transform: translate(1.5px, -1.5px) skew(1deg); filter: brightness(0) invert(1) drop-shadow(-1px 0 var(--cyan)) drop-shadow(1px 0 var(--blue)); }
+  93% { transform: translate(0, 0) skew(0deg); filter: brightness(0) invert(1); }
+  94% { transform: translate(2px, 0) skew(2deg); filter: brightness(0) invert(1) drop-shadow(1.5px 0 var(--cyan)) drop-shadow(-1.5px 0 var(--blue)); }
+  96% { transform: translate(0, 0) skew(0deg); filter: brightness(0) invert(1); }
+}
+
+/* Subtle Button Glitch Effect on Hover */
+@media (hover: hover) {
+  .nav-cv-btn:hover,
+  .dv-btn:hover {
+    animation: btn-glitch-subtle 0.3s steps(2) infinite;
+  }
+}
+@keyframes btn-glitch-subtle {
+  0%, 100% {
+    transform: translate(0, 0) skew(0deg);
+    text-shadow: none;
+  }
+  20% {
+    transform: translate(-0.5px, 0.5px) skew(-0.3deg);
+    text-shadow: 0.5px 0 var(--cyan), -0.5px 0 var(--blue);
+  }
+  40% {
+    transform: translate(0.5px, -0.5px) skew(0.3deg);
+    text-shadow: -0.5px 0 var(--cyan), 0.5px 0 var(--blue);
+  }
+  60% {
+    transform: translate(0, 0) skew(0deg);
+    text-shadow: none;
+  }
+  80% {
+    transform: translate(-0.2px, -0.2px) skew(0.1deg);
+    text-shadow: 0.3px 0 var(--cyan), -0.3px 0 var(--blue);
+  }
+}
+
+/* SECCIÓN DE DETALLES Y TARJETAS INTERACTIVAS */
+.project-details-section {
+  padding: clamp(50px, 6.5vw, 80px) var(--side-pad);
+  border-top: 1px solid var(--gray3);
+  background: var(--gray);
+}
+.details-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+.color-system-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.color-card {
+  background: var(--black);
+  border: 1px solid var(--gray3);
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.color-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.color-card.active.red-card {
+  border-color: rgba(225, 29, 72, 0.6);
+  box-shadow: 0 0 15px rgba(225, 29, 72, 0.15);
+}
+.color-card.active.blue-card {
+  border-color: rgba(0, 85, 255, 0.6);
+  box-shadow: 0 0 15px rgba(0, 85, 255, 0.15);
+}
+.color-card.active.yellow-card {
+  border-color: rgba(254, 240, 138, 0.6);
+  box-shadow: 0 0 15px rgba(254, 240, 138, 0.15);
+}
+.color-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.color-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.color-card-details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease, margin-top 0.3s ease;
+  opacity: 0;
+  margin-top: 0;
+}
+.color-card.active .color-card-details {
+  max-height: 120px;
+  opacity: 1;
+  margin-top: 14px;
+}
+
+@media(max-width: 992px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+  /* Clases exclusivas a prueba de fallos */
+  .nav-escritorio { display: flex; width: 100%; justify-content: space-between; align-items: center; }
+  .nav-celular { display: none; }
+
+  /* Estilo exacto de la caja gris */
+  .btn-caja-gris {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--text-m);
+    border: 1px solid var(--gray3);
+    padding: 10px 16px;
+    text-decoration: none;
+    transition: all .3s;
+    display: inline-flex;
+  }
+  .btn-caja-gris:hover {
+    color: var(--white);
+    border-color: var(--blue);
+  }
+
+  /* Clases de paginación libre */
+  .pn-btn {
+    text-decoration: none;
+    display: block;
+  }
+  .pn-free.pn-left {
+    text-align: left;
+    align-items: flex-start;
+  }
+  .pn-free.pn-right {
+    text-align: right;
+    align-items: flex-end;
+  }
+  .pn-free .sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--text-m);
+    display: block;
+    margin-bottom: 4px;
+    transition: color .3s;
+  }
+  .pn-free .title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white);
+    display: block;
+  }
+  .pn-btn:hover .pn-free .sub {
+    color: var(--white);
+  }
+
+  @media (max-width: 768px) {
+    .nav-escritorio { display: none !important; }
+    .nav-celular { display: flex !important; width: 100%; justify-content: space-between; padding: 24px 16px !important; }
+    .page-nav { padding: 0 !important; } 
+  }
+
+  /* INTERACCIÓN: REFLEJO DE VINILO PLÁSTICO NEÓN */
+  #starboy-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"><div id="pf"></div></div>
+
+<nav id="nav">
+  <a class="nav-logo logo-glitch-constant" href="index.html">
+    <img src="Logo.png" alt="Francisco Fafian" style="height:46px;width:auto;filter:brightness(0) invert(1)">
+  </a>
+</nav>
+
+<div style="position:fixed;top:0;right:var(--side-pad);z-index:500;display:flex;align-items:center;gap:24px;height:94px;">
+  <a href="index.html#works-index" style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7070a0;text-decoration:none;transition:color .3s;" onmouseover="this.style.color='#f0f0f0'" onmouseout="this.style.color='#7070a0'">Proyectos</a>
+  <a href="index.html#contact" style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7070a0;text-decoration:none;transition:color .3s;" onmouseover="this.style.color='#f0f0f0'" onmouseout="this.style.color='#7070a0'">Contactame</a>
+</div>
+
+<div class="work-page">
+  <div class="w-hero">
+
+    <!-- PANEL IZQUIERDO STICKY -->
+    <div class="ip" data-n="07">
+      <div class="ip-in">
+        <div class="w-idx">05 / 05</div>
+        <span class="w-type">Cover Art / Diseño Digital</span>
+        <h2 class="w-title">STARBOY</h2>
+        <p class="w-desc">Rediseño de portada alternativo, explorando <span class="h-highlight">texturas analógicas</span> y destellos de neón.</p>
+        <div class="w-tags">
+          <span class="tag">Arte de tapa</span>
+          <span class="tag">The Weeknd</span>
+          <span class="tag">Textura plástica</span>
+          <span class="tag">Aberración cromática</span>
+          <span class="tag">Arte digital</span>
+        </div>
+        <div class="inspo">
+          <div class="inspo-lbl">Referencia</div>
+          <p class="inspo-txt">Inspirado en la icónica portada oficial del álbum Starboy de The Weeknd, buscando reinterpretar la energía neón, el misterio y el formato físico de la obra original.</p>
+          <img class="inspo-ref-img" src="starboy-ref.png" alt="Starboy Album Cover Reference">
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL DERECHO CON LA IMAGEN -->
+    <div class="wp" id="wp-panel">
+      <div class="pdiv"></div>
+      <div class="wp-container">
+        <div class="c-tl"></div>
+        <div class="c-br"></div>
+        <img src="work-starboy_img.jpg" alt="STARBOY" class="fu">
+      </div>
+    </div>
+
+  </div><!-- /w-hero -->
+
+  <!-- SECCIÓN DE DETALLES Y TARJETAS INTERACTIVAS -->
+  <section class="project-details-section fu">
+    <div class="details-grid">
+      
+      <!-- COLUMNA IZQUIERDA: Concepto -->
+      <div>
+        <div class="sec-label" style="margin-bottom: 16px;">El Proceso</div>
+        <h3 style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 900; text-transform: uppercase; margin-bottom: 20px; line-height: 1;">CONCEPTO Y <span style="color: var(--white);">DESARROLLO</span></h3>
+        <p style="font-size: clamp(14px, 1.2vw, 15px); line-height: 1.8; color: var(--text-m); margin-bottom: 16px;">
+          El rediseño del cover art se enfoca en capturar la <span class="h-highlight">vibra synthwave y R&B oscuro</span> del álbum. La composición original se reinterpreta mediante una <span class="h-highlight">textura plástica brillante</span> de vinilo y aberración cromática en los bordes, emulando un objeto analógico físico coleccionable expuesto a la interferencia del ruido digital.
+        </p>
+        <p style="font-size: clamp(14px, 1.2vw, 15px); line-height: 1.8; color: var(--text-m);">
+          La tensión visual descansa en la yuxtaposición de luces frías y cálidas, representando la <span class="h-highlight">dualidad del éxito y la soledad</span> del personaje. La <span class="h-highlight">tipografía distorsionada del título</span> actúa como un código que etiqueta la portada física, mientras que los desvíos cromáticos operan como impulsos eléctricos simulando fallas de transmisión.
+        </p>
+      </div>
+
+      <!-- COLUMNA DERECHA: Sistema Cromático (Acordeón) -->
+      <div>
+        <div class="sec-label" style="margin-bottom: 16px;">Sistema Cromático</div>
+        <h3 style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 900; text-transform: uppercase; margin-bottom: 20px; line-height: 1;">PALETA DE <span style="color: var(--white);">COLORES</span></h3>
+        
+        <div class="color-system-container">
+          
+          <!-- Rojo Neón -->
+          <div class="color-card red-card" style="--card-color: #ff0055;" onclick="toggleColorCard(0)">
+            <div class="color-card-header">
+              <div class="color-circle" style="background: linear-gradient(135deg, #990033, #ff0055, #ff80b3); box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);"></div>
+              <div>
+                <div style="font-family: 'Space Mono', monospace; font-size: 10px; color: #ff0055; letter-spacing: 0.1em; text-transform: uppercase;">01 / IMPULSO Y FONDO</div>
+                <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; color: var(--white);">Rojo Neón</div>
+                <div style="font-family: 'Space Mono', monospace; font-size: 10px; color: var(--text-m);">#990033 · #FF0055 · #FF80B3</div>
+              </div>
+            </div>
+            <div class="color-card-details">
+              <p style="font-size: 13px; color: var(--text-m); line-height: 1.5; margin-bottom: 10px;">
+                El color de fondo dominante de la composición que genera el ambiente nocturno y de alta energía.
+              </p>
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <span style="font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(255, 255, 255, 0.5);">
+                  CMYK: 0 · 100 · 67 · 0
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Azul Cobalto -->
+          <div class="color-card blue-card" style="--card-color: #0055ff;" onclick="toggleColorCard(1)">
+            <div class="color-card-header">
+              <div class="color-circle" style="background: linear-gradient(135deg, #002288, #0055ff, #80b3ff); box-shadow: 0 0 15px rgba(0, 85, 255, 0.4);"></div>
+              <div>
+                <div style="font-family: 'Space Mono', monospace; font-size: 10px; color: #0055ff; letter-spacing: 0.1em; text-transform: uppercase;">02 / LUZ Y RETRATO</div>
+                <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; color: var(--white);">Azul Cobalto</div>
+                <div style="font-family: 'Space Mono', monospace; font-size: 10px; color: var(--text-m);">#002288 · #0055FF · #80B3FF</div>
+              </div>
+            </div>
+            <div class="color-card-details">
+              <p style="font-size: 13px; color: var(--text-m); line-height: 1.5; margin-bottom: 10px;">
+                Utilizado en la iluminación del rostro del personaje, creando una luz de contraposición fría y tecnológica.
+              </p>
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <span style="font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(255, 255, 255, 0.5);">
+                  CMYK: 92 · 72 · 0 · 0
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Amarillo Cromo -->
+          <div class="color-card yellow-card" style="--card-color: #ffcc00;" onclick="toggleColorCard(2)">
+            <div class="color-card-header">
+              <div class="color-circle" style="background: linear-gradient(135deg, #997700, #ffcc00, #ffea80); box-shadow: 0 0 15px rgba(255, 204, 0, 0.4);"></div>
+              <div>
+                <div style="font-family: 'Space Mono', monospace; font-size: 10px; color: #ffcc00; letter-spacing: 0.1em; text-transform: uppercase;">03 / LOGOTIPO Y CÓDIGO</div>
+                <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; color: var(--white);">Amarillo Cromo</div>
+                <div style="font-family: 'Space Mono', monospace; font-size: 10px; color: var(--text-m);">#997700 · #FFCC00 · #FFEA80</div>
+              </div>
+            </div>
+            <div class="color-card-details">
+              <p style="font-size: 13px; color: var(--text-m); line-height: 1.5; margin-bottom: 10px;">
+                El tono del logotipo "STARBOY" que corona la tapa, cortándose con fuerza y máxima legibilidad sobre el fondo rojo.
+              </p>
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <span style="font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(255, 255, 255, 0.5);">
+                  CMYK: 0 · 20 · 100 · 0
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="navegacion-proyectos" class="page-nav">
+    
+    <!-- ====== VISTA COMPUTADORA ====== -->
+    <div class="nav-escritorio">
+      
+      <!-- Izquierda -->
+      <a href="work-suben.html" class="pn-btn">
+        <div class="pn-free pn-left">
+          <span class="sub">Trabajo anterior</span>
+          <span class="title">← Sistema Morfológico</span>
+        </div>
+      </a>
+      
+      <!-- Derecha: Siguiente Sección en Caja Gris -->
+      <a href="work-trex.html" class="btn-caja-gris">
+        Siguiente sección →
+      </a>
+      
+    </div>
+
+    <!-- ====== VISTA CELULAR ====== -->
+    <div class="nav-celular">
+      <a href="work-suben.html" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-m);text-decoration:none;">
+        ← Trabajo anterior
+      </a>
+      <a href="work-trex.html" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-m);text-decoration:none; text-align:right;">
+        Siguiente sección →
+      </a>
+    </div>
+
+  </div> <!-- Cierra .page-nav -->
+</div> <!-- Cierra .work-page -->
+
+<div class="ft-bar">
+  <span class="ft-c">© 2025 Francisco Fafian — Portfolio</span>
+  <span class="ft-c">Buenos Aires, Argentina</span>
+</div>
+
+<script>
+const pf=document.getElementById('pf'),nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  const p=window.scrollY/(document.body.scrollHeight-window.innerHeight);
+  pf.style.width=(p*100)+'%';
+  nav.classList.toggle('sc',window.scrollY>60);
+},{passive:true});
+document.querySelectorAll('.fu').forEach(el=>
+  new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')})},{threshold:.1}).observe(el)
+);
+
+function toggleColorCard(index) {
+  const cards = document.querySelectorAll('.color-card');
+  cards.forEach((card, i) => {
+    if (i === index) {
+      card.classList.toggle('active');
+    } else {
+      card.classList.remove('active');
+    }
+  });
+}
+
+// INTERACTIVIDAD: REFLEJO PLÁSTICO DE VINILO NEÓN (CELLOPHANE & NEON refraction)
+(function() {
+  const panel = document.getElementById('wp-panel');
+  if (!panel) return;
+  const container = panel.querySelector('.wp-container');
+  if (!container) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'starboy-canvas';
+  container.appendChild(canvas);
+
+  const ctx = canvas.getContext('2d');
+  let active = false;
+  let mouseX = 0, mouseY = 0;
+  let targetX = 0, targetY = 0;
+
+  function resize() {
+    canvas.width = container.clientWidth;
+    canvas.height = container.clientHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  const img = container.querySelector('img');
+  if (img) {
+    if (img.complete) {
+      resize();
+    } else {
+      img.addEventListener('load', resize);
+    }
+  }
+
+  container.addEventListener('mouseenter', () => {
+    active = true;
+    resize();
+  });
+
+  container.addEventListener('mouseleave', () => {
+    active = false;
+  });
+
+  container.addEventListener('mousemove', (e) => {
+    const rect = container.getBoundingClientRect();
+    targetX = e.clientX - rect.left;
+    targetY = e.clientY - rect.top;
+  });
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    mouseX += (targetX - mouseX) * 0.15;
+    mouseY += (targetY - mouseY) * 0.15;
+
+    if (active) {
+      // 1. DIBUJAR REFLEJO DE ARCO IRIS NEÓN (Refracción de plástico/CD)
+      // Generamos un gradiente lineal que pasa diagonalmente por el cursor
+      const grad = ctx.createLinearGradient(
+        mouseX - 150, mouseY - 150,
+        mouseX + 150, mouseY + 150
+      );
+      grad.addColorStop(0, 'rgba(0, 85, 255, 0)');
+      grad.addColorStop(0.3, 'rgba(0, 85, 255, 0.14)'); // Azul cobalto muy sutil
+      grad.addColorStop(0.5, 'rgba(255, 0, 85, 0.18)');  // Rojo neón tenue
+      grad.addColorStop(0.7, 'rgba(255, 204, 0, 0.10)'); // Amarillo cromo apagado
+      grad.addColorStop(1, 'rgba(0, 85, 255, 0)');
+
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 2. DESTELLO DE REFLEJO DE CELOFÁN (Plástico brillante del empaque)
+      // Un destello brillante diagonal que simula el reflejo de la luz
+      const glowGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      const pos = (mouseX + mouseY) / (canvas.width + canvas.height);
+      
+      glowGrad.addColorStop(Math.max(0, pos - 0.15), 'rgba(255, 255, 255, 0)');
+      glowGrad.addColorStop(pos, 'rgba(255, 255, 255, 0.08)'); // Glare central muy suave
+      glowGrad.addColorStop(Math.min(1, pos + 0.15), 'rgba(255, 255, 255, 0)');
+
+      ctx.fillStyle = glowGrad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 3. RETÍCULA DE HALO LUMINOSO BAJO EL CURSOR
+      // Un punto brillante con halo rosa/azul que añade el toque synthwave
+      const radialGrad = ctx.createRadialGradient(
+        mouseX, mouseY, 0,
+        mouseX, mouseY, 90
+      );
+      radialGrad.addColorStop(0, 'rgba(255, 0, 85, 0.20)'); // Halo rosa muy suave
+      radialGrad.addColorStop(0.2, 'rgba(0, 85, 255, 0.10)'); // Halo azul muy suave
+      radialGrad.addColorStop(1, 'rgba(0, 85, 255, 0)');
+
+      ctx.fillStyle = radialGrad;
+      ctx.beginPath();
+      ctx.arc(mouseX, mouseY, 90, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -3,25 +3,26 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Francisco Fafian — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,900&family=Barlow:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Barlow+Condensed:ital,wght@0,700;0,900;1,900&family=Barlow:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --blue:#1a56ff;--blue-l:#4d7fff;--blue-d:#0a2ecc;
-  --cyan:#00d4ff;--white:#f0f0f0;--black:#060608;
+  --cyan:#00d4ff;--white:#f0f0f0;--black:#0c0d16;
   --gray:#0d0d14;--gray2:#13131e;--gray3:#1e1e2e;--text-m:#7070a0;
-  --fs-hero:clamp(60px,12vw,140px);
-  --fs-big:clamp(40px,7vw,90px);
+  --fs-hero:clamp(40px, 6.5vw, 85px);
+  --fs-big:clamp(28px, 4vw, 54px);
   --fs-label:clamp(10px,1.2vw,12px);
+  --side-pad: clamp(24px, 8vw, 120px);
 }
 html{scroll-behavior:smooth;background:var(--black)}
-body{font-family:'Barlow',sans-serif;color:var(--white);overflow-x:hidden}
+body{font-family:'Barlow',sans-serif;color:var(--white);overflow-x:hidden;position:relative}
 #progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:999;background:var(--gray3)}
 #pf{height:100%;width:0%;background:linear-gradient(to right,var(--blue),var(--cyan));transition:width .1s linear}
 nav{
   position:fixed;top:0;left:0;right:0;z-index:999; /* Subimos el z-index por seguridad */
-  padding:20px clamp(16px,6vw,100px);
+  padding:24px var(--side-pad);
   display:flex;align-items:center;justify-content:space-between;
   transition:background .4s;
   background: var(--black); /* NUEVO: Le damos fondo oscuro siempre para que tape el contenido de atrás */
@@ -29,12 +30,12 @@ nav{
 nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(26,86,255,.12)}
 .nav-logo{
   font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.15em;
-  color:var(--white);text-decoration:none;display:flex;align-items:center;gap:8px;
+  color:var(--white);text-decoration:none;display:flex;align-items:center;gap:24px;
 }
 .nav-logo::before{content:'';width:20px;height:1px;background:var(--blue)}
 .nav-logo span{color:var(--blue)}
 .nav-links{display:flex;gap:clamp(16px,3vw,32px);list-style:none}
-.nav-links a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-m);text-decoration:none;transition:color .2s}
+.nav-links a{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-m);text-decoration:none;transition:color .2s}
 .nav-links a:hover,.nav-links a.active{color:var(--white)}
 @media(max-width:600px){.nav-links{gap:16px}.nav-links a{font-size:10px}}
 .sec-label{
@@ -51,78 +52,249 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
   border:1px solid rgba(255,255,255,.06);
 }
 
-/* HERO */
-.h-blob{position:absolute;border-radius:50%;pointer-events:none;z-index:1;
-  background:radial-gradient(circle,rgba(26,86,255,.18) 0%,transparent 70%);
-  width:clamp(300px,60vw,800px);height:clamp(300px,60vw,800px);top:-20%;right:-10%}
-.h-blob2{position:absolute;border-radius:50%;pointer-events:none;z-index:1;
-  background:radial-gradient(circle,rgba(123,47,255,.13) 0%,transparent 70%);
-  width:clamp(200px,40vw,500px);height:clamp(200px,40vw,500px);bottom:0;left:20%}
-.h-grid{position:absolute;inset:0;pointer-events:none;z-index:2;
+/* GLOBAL BACKGROUND DECORATIONS */
+.global-bg-decorations{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:-2;overflow:hidden}
+.h-grid{position:absolute;inset:0;pointer-events:none;z-index:1;
   background-image:linear-gradient(rgba(26,86,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,86,255,.04) 1px,transparent 1px);
   background-size:80px 80px}
-.h-scan{position:absolute;inset:0;pointer-events:none;z-index:3;
+.h-scan{position:absolute;inset:0;pointer-events:none;z-index:2;
   background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.07) 3px 4px)}
-.h-counter{
-  position: absolute; top:clamp(80px,12vh,140px); right:clamp(16px,6vw,100px);
-  font-family:'Space Mono',monospace;font-size:17px;letter-spacing:.2em;
-  color:var(--text-m);text-align:right;z-index:5;
+.h-glitch-bars{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.h-glitch-bars>div{position:absolute;left:0;width:100%;background:linear-gradient(90deg,transparent,var(--blue-l),var(--cyan),transparent);mix-blend-mode:screen}
+.h-gb-1{top:0;height:2px;animation:bg-bar-random-1 18s infinite linear}
+.h-gb-2{top:0;height:1px;animation:bg-bar-random-2 24s infinite linear}
+.h-gb-3{top:0;height:3px;animation:bg-bar-random-3 22s infinite linear}
+.h-gb-4{top:0;height:4px;background:repeating-linear-gradient(90deg,var(--blue) 0 45px,transparent 45px 90px);animation:bg-bar-random-1 20s infinite linear reverse}
+.h-gb-5{top:0;height:5px;background:linear-gradient(90deg,transparent,rgba(0,212,255,.4),transparent);animation:bg-bar-random-2 26s infinite linear reverse}
+
+.h-blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.blob-top-right{top:-100px;right:-10%;background:radial-gradient(circle,rgba(26,86,255,.18) 0%,transparent 70%);
+  width:clamp(300px,60vw,800px);height:clamp(300px,60vw,800px)}
+.blob-mid-left{top:1200px;left:-15%;background:radial-gradient(circle,rgba(123,47,255,.13) 0%,transparent 70%);
+  width:clamp(300px,50vw,600px);height:clamp(300px,50vw,600px)}
+.blob-bottom-right{bottom:100px;right:-10%;background:radial-gradient(circle,rgba(26,86,255,.15) 0%,transparent 70%);
+  width:clamp(300px,60vw,700px);height:clamp(300px,60vw,700px)}
+
+@keyframes bg-bar-random-1 {
+  0%, 15%, 35%, 65%, 85%, 100% { opacity: 0; transform: translateY(0); }
+  16% { opacity: 0.18; transform: translateY(15%); }
+  22% { opacity: 0.18; transform: translateY(15%); }
+  23% { opacity: 0; }
+  36% { opacity: 0.14; transform: translateY(42%); }
+  42% { opacity: 0.14; transform: translateY(42%); }
+  43% { opacity: 0; }
+  66% { opacity: 0.20; transform: translateY(75%); }
+  72% { opacity: 0.20; transform: translateY(75%); }
+  73% { opacity: 0; }
 }
-.h-counter strong{display:block;font-family:'Barlow Condensed',sans-serif;
-  font-size:clamp(70px,15vw,110px);font-weight:900;
-  color:transparent;-webkit-text-stroke:2px rgba(26,86,255,.25);line-height:1}
+
+@keyframes bg-bar-random-2 {
+  0%, 20%, 45%, 70%, 90%, 100% { opacity: 0; transform: translateY(0); }
+  21% { opacity: 0.15; transform: translateY(30%); }
+  26% { opacity: 0.15; transform: translateY(30%); }
+  27% { opacity: 0; }
+  46% { opacity: 0.22; transform: translateY(85%); }
+  51% { opacity: 0.22; transform: translateY(85%); }
+  52% { opacity: 0; }
+  71% { opacity: 0.12; transform: translateY(8%); }
+  76% { opacity: 0.12; transform: translateY(8%); }
+  77% { opacity: 0; }
+}
+
+@keyframes bg-bar-random-3 {
+  0%, 10%, 40%, 60%, 80%, 100% { opacity: 0; transform: translateY(0); }
+  11% { opacity: 0.16; transform: translateY(55%); }
+  16% { opacity: 0.16; transform: translateY(55%); }
+  17% { opacity: 0; }
+  41% { opacity: 0.10; transform: translateY(22%); }
+  46% { opacity: 0.10; transform: translateY(22%); }
+  47% { opacity: 0; }
+  61% { opacity: 0.25; transform: translateY(90%); }
+  66% { opacity: 0.25; transform: translateY(90%); }
+  67% { opacity: 0; }
+}
+
 .h-content{position:relative;z-index:5}
+.h-text-bg-logo{position:absolute;top:76%;left:38%;transform:translate(-50%,-50%);
+  width:clamp(200px,28vw,380px);height:clamp(200px,28vw,380px);
+  background-image:url('Logo.png');background-size:contain;background-repeat:no-repeat;
+  background-position:center;opacity:0.04;filter:brightness(0.65) contrast(0.85);
+  pointer-events:none;z-index:1}
+@media(max-width:768px){
+  .h-text-bg-logo{left:50%;top:30%;width:300px;height:300px;opacity:0.025}
+}
+.h-tag,.h-name,.h-bottom{position:relative;z-index:2}
 .h-tag{font-family:'Space Mono',monospace;font-size:var(--fs-label);
   letter-spacing:.3em;color:var(--blue);text-transform:uppercase;
   margin-bottom:clamp(8px,2vw,20px);display:flex;align-items:center;gap:12px}
 .h-tag::before{content:'';width:32px;height:1px;background:var(--blue)}
 .h-name{font-family:'Barlow Condensed',sans-serif;
   font-size:var(--fs-hero);font-weight:900;line-height:.88;text-transform:uppercase;letter-spacing:-.02em}
-.h-name .out{-webkit-text-stroke:2px var(--white);color:transparent}
+.h-name .out{-webkit-text-stroke:none;color:var(--white)}
 .h-name .bl{color:var(--blue)}
 .h-bottom{margin-top:clamp(16px,6vw,100px);display:flex;align-items:flex-end;
   justify-content:space-between;flex-wrap:wrap;gap:24px}
 .h-desc{font-size:clamp(16px,1.5vw,16px);line-height:1.7;color:var(--text-m);max-width:400px}
+.h-highlight{border-bottom:2px solid var(--blue-l);color:var(--white);padding-bottom:1px;font-weight:700 !important;text-shadow:0 0 8px rgba(77,127,255,0.4)}
 
 /* INDEX */
-#works-index{padding:clamp(80px,12vw,160px) clamp(16px,6vw,100px);border-top:1px solid var(--gray3)}
+#works-index{padding:40px var(--side-pad) clamp(50px,6.5vw,80px) var(--side-pad)}
 .idx-heading{font-family:'Barlow Condensed',sans-serif;font-size:var(--fs-big);
   font-weight:900;text-transform:uppercase;line-height:.9;color:var(--white);
   margin-top:12px;margin-bottom:clamp(40px,6vw,80px)}
+/* Fila de sección como botón acordeón */
 .idx-row{
   display:grid;grid-template-columns:80px auto auto 1fr;
-  align-items:center;padding:clamp(16px,2.5vw,28px) 0;
-  border-bottom:1px solid var(--gray3);gap:24px;
-  text-decoration:none;color:inherit;transition:all .3s;}
-.idx-row:last-child{ border-bottom:none;}
-.idx-row:hover .ir-t{color:var(--blue)}
-.idx-row:hover .ir-n{-webkit-text-stroke-color:var(--blue)}
-.idx-row:hover .ir-a{transform:translateX(6px);color:var(--blue)}
-.idx-row:hover{border-bottom-color:rgba(26,86,255,.3)}
+  align-items:center;
+  border-bottom:1px solid transparent;
+  transition:border-bottom-color .3s;
+  position: relative;
+}
+/* El área navegable (número + nombre + tipo) */
+.ir-link {
+  display: contents; /* ocupa las primeras 3 columnas visualmente via grid */
+  text-decoration: none;
+  color: inherit;
+}
+/* Wrapper interno para el link que sí respeta el grid */
+.ir-link-inner {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: clamp(16px,2.5vw,28px) 0;
+  text-decoration: none;
+  color: inherit;
+  transition: all .3s;
+  cursor: pointer;
+}
+.ir-link-inner:hover .ir-t { color: var(--blue); }
+.ir-link-inner:hover .ir-n { -webkit-text-stroke-color: var(--blue); }
+.idx-row.open .ir-t { color: var(--blue); }
+.idx-row.open .ir-n { -webkit-text-stroke-color: var(--blue); }
+.idx-row:hover,.idx-row.open { border-bottom-color: rgba(26,86,255,.3); }
+
+/* Botón de la flecha en círculo */
+.ir-toggle {
+  background: transparent;
+  border: 1px solid rgba(240,240,240,.15);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 20px;
+  transition: background .3s, border-color .3s;
+}
+.ir-toggle .ir-a {
+  font-size: 15px;
+  color: var(--text-m);
+  transition: transform .4s cubic-bezier(.4,0,.2,1), color .3s;
+  display: block;
+  line-height: 1;
+}
+.ir-toggle:hover {
+  background: rgba(26,86,255,.12);
+  border-color: var(--blue);
+}
+.ir-toggle:hover .ir-a { color: var(--blue); }
+.idx-row.open .ir-toggle {
+  background: rgba(26,86,255,.15);
+  border-color: var(--blue);
+}
+.idx-row.open .ir-toggle .ir-a { transform: rotate(90deg); color: var(--blue); }
+
+/* Disposición general de la fila: link ocupa todo el ancho, flecha a la derecha */
+.idx-row-inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
 .ir-n{font-family:'Barlow Condensed',sans-serif; font-size:clamp(32px,4vw,52px);font-weight:900;
   color:transparent;-webkit-text-stroke:1px rgba(240,240,240,.2);
-  transition:-webkit-text-stroke-color .3s}
-.ir-t{font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,3vw,32px);
-  font-weight:700;text-transform:uppercase;letter-spacing:.02em;transition:color .3s}
+  transition:-webkit-text-stroke-color .3s;
+  white-space: nowrap;
+}
+.ir-t{font-family:'Barlow Condensed',sans-serif;font-size:clamp(18px,2vw,26px);
+  font-weight:700;letter-spacing:.02em;transition:color .3s; white-space: nowrap;}
 .ir-type{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-m);white-space:nowrap; margin-left:20px;}
-@media(max-width:600px){ .ir-type{ display:none; } .ir-a{ display:none; } }
-.ir-a{font-size:18px;color:var(--text-m);transition:transform .3s,color .3s}
+@media(max-width:600px){ .ir-type{ display:none; } }
+
+/* Cajón desplegable */
+.idx-drawer{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .45s cubic-bezier(.4,0,.2,1), opacity .35s ease;
+  opacity:0;
+  border-bottom:1px solid transparent;
+}
+.idx-drawer.open{
+  max-height:400px;
+  opacity:1;
+  border-bottom-color:rgba(26,86,255,.15);
+}
+
+/* Lista de trabajos dentro del cajón */
+.idx-works-list{
+  display:flex;
+  flex-direction:column;
+  padding:12px 0 20px calc(80px + 24px);
+  gap:4px;
+}
+.idx-work-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--text-m);
+  text-decoration:none;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.04);
+  transition:color .25s, padding-left .25s;
+  position:relative;
+}
+.idx-work-link:last-child{border-bottom:none;}
+.idx-work-link::before{
+  content:'';
+  width:0;
+  height:1px;
+  background:var(--blue);
+  transition:width .3s;
+  flex-shrink:0;
+}
+.idx-work-link:hover{
+  color:var(--white);
+  padding-left:6px;
+}
+.idx-work-link:hover::before{width:20px;}
+.idx-work-num{
+  font-size:9px;
+  color:rgba(26,86,255,.5);
+  letter-spacing:.2em;
+  min-width:28px;
+}
   
 /* CONTACT */
 #contact {
   /* Le damos un padding inferior fijo de 140px para darle aire a las redes y alojar el footer */
-  padding: clamp(80px,12vw,160px) clamp(16px,6vw,100px) 140px clamp(16px,6vw,100px); 
-  border-top: 1px solid var(--gray3);
+  padding: clamp(50px,6.5vw,80px) var(--side-pad) clamp(115px,10vw,145px) var(--side-pad); 
   position: relative;
   overflow: hidden;
 }
 #contact::before{content:'CONTACT';position:absolute;bottom:-.15em;left:-.05em;
-  font-family:'Barlow Condensed',sans-serif;font-size:clamp(100px,18vw,240px);font-weight:900;
+  font-family:'Barlow Condensed',sans-serif;font-size:clamp(80px,14vw,170px);font-weight:900;
   color:transparent;-webkit-text-stroke:1px rgba(26,86,255,.05);line-height:1;pointer-events:none}
 .ct-in{position:relative;z-index:2;max-width:100%}
-.ct-big{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,5vw,72px);font-weight:900;
+.ct-big{font-family:'Barlow Condensed',sans-serif;font-size:clamp(26px,4vw,55px);font-weight:900;
   text-transform:uppercase;line-height:.9;margin-top:16px;margin-bottom:clamp(32px,5vw,60px)}
-.ct-big .out{-webkit-text-stroke:2px var(--white);color:transparent}
+.ct-big .out{-webkit-text-stroke:none;color:var(--white)}
 .ct-big .bl{color:var(--blue)}
 .ct-links{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px}
 .ct-link{font-family:'Space Mono',monospace;font-size:clamp(11px,1.1vw,13px);
@@ -142,24 +314,61 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  padding: 24px clamp(16px, 6vw, 100px);
+  padding: 24px var(--side-pad);
 }
 .ft-c{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.15em;color:rgba(112,112,160,.35)}
 
+#redes-grid a {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+@media (min-width: 769px) {
+  #redes-grid a:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: calc(-1 * clamp(25px, 3vw, 50px));
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: var(--gray3);
+  }
+}
+
 #hero{
-  min-height:100svh;
+  min-height:auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:center;
+  gap:40px;
+  padding:180px var(--side-pad) 40px var(--side-pad);
+  position:relative;overflow:hidden;
+}
+.h-hero-top {
   display:flex;
   flex-direction:row;
   align-items:center;
-  justify-content:center;
-  gap:clamp(32px,6vw,80px);
-  padding:100px clamp(16px,6vw,100px) clamp(40px,6vw,80px);
-  position:relative;overflow:hidden;
+  justify-content:space-between;
+  width:100%;
+  gap:clamp(20px,4vw,48px);
+  position:relative;
 }
 @media(max-width:768px){
-  #hero{flex-direction:column;justify-content:center;padding-top:120px}
-  .h-photo-wrap{width:min(340px,85vw);}
-  #contact-grid{grid-template-columns:1fr !important;}
+  #hero{
+    min-height:auto;
+    padding:160px var(--side-pad) 60px; /* Increased mobile top padding */
+  }
+  .h-hero-top {
+    flex-direction:column;
+    justify-content:center;
+    gap:40px;
+  }
+  .h-photo-wrap{
+    width:min(300px, 75vw) !important;
+    margin:0 auto !important; /* Centered on mobile */
+  }
+  #contact-grid{grid-template-columns:1fr !important;row-gap:clamp(50px,6.5vw,80px) !important;}
 /* 2. SACAR LA LÍNEA GRIS (eliminamos el border-bottom) */
   #contact-grid > div:first-child {
     border-right: none !important;
@@ -172,6 +381,16 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
     grid-template-columns: 1fr 1fr !important;
     row-gap: 56px !important; /* Aumenta el espacio vertical entre arriba y abajo */
     column-gap: 16px !important; /* Mantiene la separación horizontal */
+  }
+  #redes-grid a:nth-child(odd)::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 14px;
+    background: var(--gray3);
   }
 }
 /* Ajustes para celulares pequeños */
@@ -192,11 +411,12 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
 /* FOTO CON GLITCH Y REVEAL */
 .h-photo-wrap{
   position:relative;
-  width:min(460px, 38vw);
+  width:min(400px, 28vw); /* Enlarged the photo size */
   aspect-ratio:0.62;
   overflow:hidden;
+  border-radius:16px; /* Rounded corners */
   flex-shrink:0;
-  margin:0 auto;
+  margin:0 clamp(48px, 8vw, 160px) 0 0;
 }
 .h-photo{
   width:100%;height:100%;
@@ -253,77 +473,582 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
   90%{opacity:.7;transform:translateX(-3px)}
   92%,100%{opacity:0;transform:translateX(0)}
 }
-  
+
+.nav-cv-btn {
+  border: 1px solid var(--blue);
+  padding: 5px 12px;
+  border-radius: 4px;
+  color: var(--white) !important;
+  transition: all 0.3s ease !important;
+}
+.nav-cv-btn:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 0 15px rgba(26, 86, 255, 0.4);
+}
+@media(max-width:600px) {
+  .cv-text-desktop {
+    display: none;
+  }
+  .nav-cv-btn {
+    padding: 4px 8px;
+  }
+}
+
+/* NUNITO TYPOGRAPHY ONLY FOR THE HOME */
+* {
+  font-family: 'Nunito', sans-serif !important;
+}
+
+/* Bold weight (700) for titles and labels */
+h1, h2, h3, h4, h5, h6,
+.h-name,
+.idx-heading,
+.ir-n,
+.ir-t,
+.ct-big,
+#contact::before,
+.sec-label,
+.h-tag,
+.nav-links a,
+.nav-cv-btn,
+.nav-logo {
+  font-weight: 700 !important;
+}
+
+/* Regular weight (400) for descriptions and rest of the texts */
+body,
+p,
+.h-desc,
+.ir-type,
+.ct-link,
+.ft-c,
+.photo-hint,
+.h-carousel-btn {
+  font-weight: 400 !important;
+}
+/* PREMIUM CONSTANT SUBTLE GLITCH EFFECTS */
+
+/* 1. Glitch Text Base */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--black);
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0); 
+  pointer-events: none;
+}
+
+/* Constant subtle glitch on all glitch-text elements */
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -1px 0 var(--cyan);
+  animation: glitch-anim-subtle-1 3s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -1px 0 var(--blue);
+  animation: glitch-anim-subtle-2 3s infinite linear alternate-reverse;
+}
+
+/* 2. Navbar Logo Constant Glitch */
+.nav-logo img {
+  animation: logo-glitch-constant 3.5s infinite steps(1) alternate;
+}
+
+/* Keyframes for constant subtle text glitch (keeps text solid 80% of the time, then does elegant jitter) */
+@keyframes glitch-anim-subtle-1 {
+  0%, 80%, 100% { clip: rect(0, 0, 0, 0); transform: skew(0deg); opacity: 0; }
+  82% { clip: rect(15px, 9999px, 66px, 0); transform: skew(0.3deg); opacity: 0.8; }
+  84% { clip: rect(85px, 9999px, 5px, 0); transform: skew(-0.5deg); opacity: 0.8; }
+  86% { clip: rect(34px, 9999px, 115px, 0); transform: skew(0.2deg); opacity: 0.8; }
+  88% { clip: rect(0, 0, 0, 0); transform: skew(0deg); opacity: 0; }
+  90% { clip: rect(98px, 9999px, 94px, 0); transform: skew(0.5deg); opacity: 0.7; }
+  92% { clip: rect(0, 0, 0, 0); transform: skew(0deg); opacity: 0; }
+}
+
+@keyframes glitch-anim-subtle-2 {
+  0%, 82%, 100% { clip: rect(0, 0, 0, 0); transform: skew(0deg); opacity: 0; }
+  84% { clip: rect(65px, 9999px, 115px, 0); transform: skew(-0.3deg); opacity: 0.8; }
+  86% { clip: rect(5px, 9999px, 85px, 0); transform: skew(0.4deg); opacity: 0.8; }
+  88% { clip: rect(115px, 9999px, 34px, 0); transform: skew(-0.2deg); opacity: 0.8; }
+  90% { clip: rect(0, 0, 0, 0); transform: skew(0deg); opacity: 0; }
+  92% { clip: rect(23px, 9999px, 70px, 0); transform: skew(0.3deg); opacity: 0.7; }
+  94% { clip: rect(0, 0, 0, 0); transform: skew(0deg); opacity: 0; }
+}
+
+/* Keyframes for constant subtle logo glitch */
+@keyframes logo-glitch-constant {
+  0%, 86%, 100% { transform: translate(0, 0) skew(0deg); filter: brightness(0) invert(1); }
+  88% { transform: translate(1px, -1px) skew(1deg); filter: brightness(0) invert(1) drop-shadow(1px 0 var(--cyan)) drop-shadow(-1px 0 var(--blue)); }
+  90% { transform: translate(-1px, 1px) skew(-1deg); filter: brightness(0) invert(1) drop-shadow(-1px 0 var(--cyan)) drop-shadow(1px 0 var(--blue)); }
+  92% { transform: translate(0, 0) skew(0deg); filter: brightness(0) invert(1); }
+  94% { transform: translate(2px, 0) skew(2deg); filter: brightness(0) invert(1) drop-shadow(1.5px 0 var(--cyan)) drop-shadow(-1.5px 0 var(--blue)); }
+  96% { transform: translate(0, 0) skew(0deg); filter: brightness(0) invert(1); }
+}
+/* Subtle Button Glitch Effect on Hover */
+@media (hover: hover) {
+  .nav-cv-btn:hover,
+  #redes-grid a:hover,
+  .dv-btn:hover {
+    animation: btn-glitch-subtle 0.3s steps(2) infinite;
+  }
+}
+@keyframes btn-glitch-subtle {
+  0%, 100% {
+    transform: translate(0, 0) skew(0deg);
+    text-shadow: none;
+  }
+  20% {
+    transform: translate(-0.5px, 0.5px) skew(-0.3deg);
+    text-shadow: 0.5px 0 var(--cyan), -0.5px 0 var(--blue);
+  }
+  40% {
+    transform: translate(0.5px, -0.5px) skew(0.3deg);
+    text-shadow: -0.5px 0 var(--cyan), 0.5px 0 var(--blue);
+  }
+  60% {
+    transform: translate(0, 0) skew(0deg);
+    text-shadow: none;
+  }
+  80% {
+    transform: translate(-0.2px, -0.2px) skew(0.1deg);
+    text-shadow: 0.3px 0 var(--cyan), -0.3px 0 var(--blue);
+  }
+}
+/* VISUAL MASONRY GALLERY */
+#visual-gallery {
+  padding: 20px var(--side-pad) 40px var(--side-pad);
+  position: relative;
+  z-index: 10;
+}
+.gallery-title-wrap {
+  margin-bottom: clamp(40px, 5vw, 60px);
+}
+.gallery-grid {
+  column-count: 3;
+  column-gap: clamp(16px, 2.5vw, 32px);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.gallery-card {
+  break-inside: avoid;
+  display: block;
+  width: 100%;
+  margin-bottom: clamp(16px, 2.5vw, 32px);
+  border: none;
+  background: transparent;
+  overflow: hidden;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+.gallery-card:hover {
+  transform: translateY(-4px);
+}
+.gallery-img-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: 8px;
+}
+.gallery-card.poster .gallery-img-container {
+  aspect-ratio: 5 / 7;
+}
+.gallery-card.tall .gallery-img-container {
+  aspect-ratio: 1 / 2;
+}
+.gallery-card.square .gallery-img-container {
+  aspect-ratio: 1 / 1;
+}
+.gallery-card.short-rect .gallery-img-container {
+  aspect-ratio: 5 / 6;
+}
+.gallery-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
+  filter: grayscale(0.25) brightness(0.85);
+}
+.gallery-card:hover .gallery-img-container img {
+  transform: scale(1.03);
+  filter: grayscale(0) brightness(1.05);
+}
+/* Cyber-tech Overlay info */
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 6, 8, 0.95) 0%, rgba(6, 6, 8, 0.4) 50%, rgba(6, 6, 8, 0.1) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(16px, 2.5vw, 24px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+.gallery-card:hover .gallery-overlay {
+  opacity: 1;
+}
+.gallery-overlay .go-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  transform: translateY(10px);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.gallery-overlay .go-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 900;
+  color: var(--white);
+  text-transform: uppercase;
+  line-height: 1.1;
+  transform: translateY(15px);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.gallery-card:hover .go-tag,
+.gallery-card:hover .go-title {
+  transform: translateY(0);
+}
+
+/* Card Glitch Animation */
+.gallery-card.glitching .gallery-img-container img {
+  animation: card-glitch-effect 0.3s steps(1) infinite;
+  transform: scale(1.05);
+}
+.gallery-card.glitching .gallery-overlay {
+  animation: overlay-glitch-effect 0.3s steps(1) infinite;
+  opacity: 1;
+}
+
+@keyframes card-glitch-effect {
+  0% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0, 0) skew(0deg);
+    filter: grayscale(0.25) brightness(0.85) contrast(1);
+  }
+  15% {
+    clip-path: inset(10% 0 85% 0);
+    transform: translate(-5px, 3px) skew(3deg);
+    filter: grayscale(0) hue-rotate(90deg) brightness(1.2) contrast(1.5);
+  }
+  30% {
+    clip-path: inset(45% 0 35% 0);
+    transform: translate(6px, -2px) skew(-5deg);
+    filter: grayscale(0) hue-rotate(180deg) brightness(0.9) contrast(2);
+  }
+  45% {
+    clip-path: inset(80% 0 5% 0);
+    transform: translate(-3px, -5px) skew(8deg);
+    filter: grayscale(0.5) hue-rotate(270deg) brightness(1.5);
+  }
+  60% {
+    clip-path: inset(25% 0 60% 0);
+    transform: translate(4px, 4px) skew(-2deg);
+    filter: invert(0.8) brightness(1.1);
+  }
+  75% {
+    clip-path: inset(65% 0 15% 0);
+    transform: translate(-4px, -3px) skew(5deg);
+    filter: grayscale(0) brightness(1.3) contrast(1.8);
+  }
+  90% {
+    clip-path: inset(5% 0 90% 0);
+    transform: translate(2px, -1px) skew(-3deg);
+    filter: grayscale(0.25) brightness(0.85);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0, 0) skew(0deg);
+    filter: grayscale(0.25) brightness(0.85);
+  }
+}
+
+@keyframes overlay-glitch-effect {
+  0%, 100% {
+    transform: translate(0, 0);
+    color: var(--white);
+  }
+  20% {
+    transform: translate(-3px, 2px);
+    color: var(--cyan);
+  }
+  40% {
+    transform: translate(4px, -3px);
+    color: var(--blue);
+  }
+  60% {
+    transform: translate(-2px, -2px);
+  }
+  80% {
+    transform: translate(3px, 3px);
+  }
+}
+
+@media (max-width: 992px) {
+  .gallery-grid {
+    column-count: 2;
+  }
+}
+@media (max-width: 768px) {
+  .gallery-grid {
+    column-count: 2;
+    column-gap: 8px;
+  }
+}
 </style>
 </head>
 <body>
 <nav id="nav">
-  <a class="nav-logo" href="index.html"><img src="Logo.png" alt="Francisco Fafian" style="height:32px;width:auto;filter:brightness(0) invert(1)"></a>
+  <a class="nav-logo" href="index.html"><img src="Logo.png" alt="Francisco Fafian" style="height:46px;width:auto;filter:brightness(0) invert(1)"></a>
+  <ul class="nav-links">
+    <li><a href="#works-index">Proyectos</a></li>
+    <li><a href="#contact">Contactame</a></li>
+    <li><a href="CV_Francisco_Fafian.pdf" download="CV_Francisco_Fafian.pdf" class="nav-cv-btn"><span class="cv-text-desktop">Descargar </span>CV</a></li>
+  </ul>
 </nav>
   
 <div id="progress"><div id="pf"></div></div>
-<section id="hero">
-  <div class="h-blob"></div><div class="h-blob2"></div>
-  <div class="h-grid"></div><div class="h-scan"></div>
-  <div class="h-counter">PORTFOLIO<strong>26</strong></div>
-  <div class="h-content">
-    <div class="h-tag">Diseño Multimedia</div>
-    <div class="h-name">
-      <div>Francisco</div>
-      <div class="out">Fafian</div>
-    </div>
-    <div class="h-bottom">
-      <p class="h-desc">Como diseñador me gusta redescubrir, ayudar a bajar a tierra ideas que parecen imposibles; casi intangibles, y revelarlas en un trabajo visual que exprese
-        las necesidades que busca transmitir el cliente. Esta página te invita a descubrir quién soy, mi trabajo consiste en descurbrir eso que todavía no tiene forma pero ya existe.
-        Mi nombre es Francisco, tengo 23 años, y en mí vas a encontrar la solución a los problemas que se te presenten y juntos vamos a
-        poder resolverlos, generando una propuesta de comunicación para cada uno de ellos. Para tener estos resultados voy a estar siempre atento y abierto a la comunicación. 
-      </p>
-    </div>
+<div class="global-bg-decorations">
+  <div class="h-grid"></div>
+  <div class="h-scan"></div>
+  <div class="h-glitch-bars">
+    <div class="h-gb-1"></div>
+    <div class="h-gb-2"></div>
+    <div class="h-gb-3"></div>
+    <div class="h-gb-4"></div>
+    <div class="h-gb-5"></div>
   </div>
-
-<div class="h-photo-wrap">
-  <img class="h-photo" src="Foto.png" alt="Francisco Fafian" id="base-photo">
-  <div class="glitch-wrap">
-    <div class="glitch-layer" style="background-image:url('Foto.png')"></div>
-    <div class="glitch-layer" style="background-image:url('Foto.png')"></div>
-    <div class="glitch-layer" style="background-image:url('Foto.png')"></div>
-  </div>
-  <canvas id="reveal-canvas"></canvas>
-  <div class="photo-hint" id="photo-hint">Raspa y descubrí quién soy</div>
+  <div class="h-blob blob-top-right"></div>
+  <div class="h-blob blob-mid-left"></div>
+  <div class="h-blob blob-bottom-right"></div>
 </div>
+<section id="hero">
+
+  <div class="h-hero-top">
+    <div class="h-text-bg-logo"></div>
+    <div class="h-content">
+      <div class="h-tag">Diseño Multimedia</div>
+      <div class="h-name">
+        <div class="glitch-text" data-text="Francisco">Francisco</div>
+        <div class="out glitch-text" data-text="Fafian">Fafian</div>
+      </div>
+      <div class="h-bottom">
+        <p class="h-desc">Para mí, <span class="h-highlight">diseñar es redescubrir</span>. Me apasiona tomar ideas intangibles y <span class="h-highlight">bajarlas a tierra</span>, dándoles una forma visual que conecte con las personas.
+          <br><br>
+          Me dedico a encontrarle forma a lo que aún no la tiene, resolviendo desafíos de <span class="h-highlight">identidad e interfaz</span> con personalidad, investigación y una <span class="h-highlight">comunicación transparente</span>. Soy Francisco, tengo 23 años, y estoy acá para que resolvamos juntos y creemos propuestas de comunicación.
+        </p>
+      </div>
+    </div>
+
+    <div class="h-photo-wrap">
+      <img class="h-photo" src="Foto.png" alt="Francisco Fafian" id="base-photo">
+      <div class="glitch-wrap">
+        <div class="glitch-layer" style="background-image:url('Foto.png')"></div>
+        <div class="glitch-layer" style="background-image:url('Foto.png')"></div>
+        <div class="glitch-layer" style="background-image:url('Foto.png')"></div>
+      </div>
+      <canvas id="reveal-canvas"></canvas>
+      <div class="photo-hint" id="photo-hint">Raspa y descubrí quién soy</div>
+    </div>
+  </div>
   
+</section>
+
+<section id="visual-gallery">
+  <div class="gallery-title-wrap">
+    <div class="sec-label fu" style="margin-bottom: 16px;">Archivo Visual</div>
+    <h2 class="idx-heading fu glitch-text" data-text="GALERÍA">GALERÍA</h2>
+  </div>
+  
+  <div class="gallery-grid">
+    <!-- Card Slot 1 (Poster 5:7) -->
+    <a class="gallery-card poster fu" id="gallery-slot-1" href="work-strokes.html">
+      <div class="gallery-img-container">
+        <img src="work-strokes_img_1.jpeg" alt="The Strokes" id="slot-img-1">
+      </div>
+      <div class="gallery-overlay" id="slot-overlay-1">
+        <div class="go-tag" id="slot-tag-1">Poster Design / Graphic</div>
+        <h3 class="go-title" id="slot-title-1">The Strokes</h3>
+      </div>
+    </a>
+
+    <!-- Card Slot 4 (Short-rect 5:6) -->
+    <a class="gallery-card short-rect fu" id="gallery-slot-4" href="work-cosmos.html">
+      <div class="gallery-img-container">
+        <img src="etiqueta-1.jpg" alt="Cosmos Orion" id="slot-img-4">
+      </div>
+      <div class="gallery-overlay" id="slot-overlay-4">
+        <div class="go-tag" id="slot-tag-4">Branding / Packaging</div>
+        <h3 class="go-title" id="slot-title-4">Cosmos Orion</h3>
+      </div>
+    </a>
+    
+    <!-- Card Slot 5 (Square 1:1) -->
+    <a class="gallery-card square fu" id="gallery-slot-5" href="work-embrace.html">
+      <div class="gallery-img-container">
+        <img src="work-embrace_img_1.jpeg" alt="Embrace The Future" id="slot-img-5">
+      </div>
+      <div class="gallery-overlay" id="slot-overlay-5">
+        <div class="go-tag" id="slot-tag-5">Poster Design / Art Direction</div>
+        <h3 class="go-title" id="slot-title-5">Embrace The Future</h3>
+      </div>
+    </a>
+
+    <!-- Card Slot 2 (Tall 1:2) -->
+    <a class="gallery-card tall fu" id="gallery-slot-2" href="work-trex.html">
+      <div class="gallery-img-container">
+        <img src="trex-logo.png" alt="TREX App" id="slot-img-2">
+      </div>
+      <div class="gallery-overlay" id="slot-overlay-2">
+        <div class="go-tag" id="slot-tag-2">UI/UX / Mobile App</div>
+        <h3 class="go-title" id="slot-title-2">TREX App</h3>
+      </div>
+    </a>
+    
+    <!-- Card Slot 3 (Poster 5:7) -->
+    <a class="gallery-card poster fu" id="gallery-slot-3" href="work-whatfuture.html">
+      <div class="gallery-img-container">
+        <img src="work-whatfuture_img_1.jpeg" alt="What About Future" id="slot-img-3">
+      </div>
+      <div class="gallery-overlay" id="slot-overlay-3">
+        <div class="go-tag" id="slot-tag-3">Poster Design / Editorial</div>
+        <h3 class="go-title" id="slot-title-3">What About Future</h3>
+      </div>
+    </a>
+
+    <!-- Card Slot 6 (Short-rect 5:6) -->
+    <a class="gallery-card short-rect fu" id="gallery-slot-6" href="work-cosmos.html">
+      <div class="gallery-img-container">
+        <img src="etiqueta-2.jpg" alt="Cosmos Cassiopeia" id="slot-img-6">
+      </div>
+      <div class="gallery-overlay" id="slot-overlay-6">
+        <div class="go-tag" id="slot-tag-6">Branding / Packaging</div>
+        <h3 class="go-title" id="slot-title-6">Cosmos Cassiopeia</h3>
+      </div>
+    </a>
+  </div>
 </section>
   
 <section id="works-index">
   <div class="sec-label fu">Selección de trabajos</div>
-  <div class="idx-heading fu">PROYECTOS</div>
-  <a class="idx-row fu" href="work-cosmos.html">
-    <span class="ir-n">01</span>
-    <span class="ir-t">Identidad Visual</span>
-    <span class="ir-type">Branding / Etiqueta</span>
-    <span class="ir-a">→</span>
-  </a>
-  <a class="idx-row fu" href="work-strokes.html">
-    <span class="ir-n">02</span>
-    <span class="ir-t">Afiche</span>
-    <span class="ir-type">Poster Editorial</span>
-    <span class="ir-a">→</span>
-  </a>
-  <a class="idx-row fu" href="work-trex.html">
-    <span class="ir-n">03</span>
-    <span class="ir-t">Diseño Web</span>
-    <span class="ir-type">UI / Digital</span>
-    <span class="ir-a">→</span>
-  </a>
+  <div class="idx-heading fu glitch-text" data-text="PROYECTOS">PROYECTOS</div>
+
+  <!-- ===== 01 IDENTIDAD VISUAL ===== -->
+  <div class="idx-row fu" id="acc-01">
+    <div class="idx-row-inner">
+      <a class="ir-link-inner" href="work-cosmos.html">
+        <span class="ir-n">01</span>
+        <span class="ir-t">Identidad Visual</span>
+        <span class="ir-type">Branding / Etiqueta</span>
+      </a>
+      <button class="ir-toggle" data-target="drawer-01" aria-expanded="false" aria-controls="drawer-01">
+        <span class="ir-a">→</span>
+      </button>
+    </div>
+  </div>
+  <div class="idx-drawer" id="drawer-01" role="region">
+    <div class="idx-works-list">
+      <a class="idx-work-link" href="work-cosmos.html">
+        <span class="idx-work-num">01</span>
+        Cosmos
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== 02 AFICHE ===== -->
+  <div class="idx-row fu" id="acc-02">
+    <div class="idx-row-inner">
+      <a class="ir-link-inner" href="work-strokes.html">
+        <span class="ir-n">02</span>
+        <span class="ir-t">Afiche</span>
+        <span class="ir-type">Poster Editorial</span>
+      </a>
+      <button class="ir-toggle" data-target="drawer-02" aria-expanded="false" aria-controls="drawer-02">
+        <span class="ir-a">→</span>
+      </button>
+    </div>
+  </div>
+  <div class="idx-drawer" id="drawer-02" role="region">
+    <div class="idx-works-list">
+      <a class="idx-work-link" href="work-strokes.html">
+        <span class="idx-work-num">01</span>
+        The Strokes
+      </a>
+      <a class="idx-work-link" href="work-embrace.html">
+        <span class="idx-work-num">02</span>
+        Embrace The Future
+      </a>
+      <a class="idx-work-link" href="work-whatfuture.html">
+        <span class="idx-work-num">03</span>
+        What About Future
+      </a>
+      <a class="idx-work-link" href="work-suben.html">
+        <span class="idx-work-num">04</span>
+        Sistema Morfológico
+      </a>
+      <a class="idx-work-link" href="work-starboy.html">
+        <span class="idx-work-num">05</span>
+        Starboy
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== 03 DISEÑO WEB ===== -->
+  <div class="idx-row fu" id="acc-03">
+    <div class="idx-row-inner">
+      <a class="ir-link-inner" href="work-trex.html">
+        <span class="ir-n">03</span>
+        <span class="ir-t">Diseño Web</span>
+        <span class="ir-type">UI / Digital</span>
+      </a>
+      <button class="ir-toggle" data-target="drawer-03" aria-expanded="false" aria-controls="drawer-03">
+        <span class="ir-a">→</span>
+      </button>
+    </div>
+  </div>
+  <div class="idx-drawer" id="drawer-03" role="region">
+    <div class="idx-works-list">
+      <a class="idx-work-link" href="work-trex.html">
+        <span class="idx-work-num">01</span>
+        TREX App
+      </a>
+    </div>
+  </div>
+
 </section>
 
-<section id="contact" style="border-top:1px solid var(--gray3);">
+<section id="contact">
   
 <!-- FILA PRINCIPAL: ajustamos las proporciones para empujar a la izquierda -->
   <div id="contact-grid" style="display:grid;grid-template-columns:0.8fr 1.2fr;">
 
     <!-- COLUMNA IZQUIERDA -->
-    <div style="padding:clamp(48px,6vw,80px) 0px;display:flex;flex-direction:column;justify-content:center;">
+    <div style="padding:0;display:flex;flex-direction:column;justify-content:center;">
       <div class="sec-label fu" style="margin-bottom:16px">Hablemos</div>
       <div class="ct-big fu">CONTACTAME</div>
       <p class="fu" style="font-size:clamp(13px,1.5vw,15px);line-height:1.8;color:var(--text-m);max-width:400px;margin-top:20px;">
@@ -332,7 +1057,7 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
     </div>
 
     <!-- COLUMNA DERECHA: Redes Sociales (Más separadas y flex-wrap) -->
-    <div id="redes-grid" style="display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;padding:0;border-left:none;gap:clamp(40px,5vw,80px)">
+    <div id="redes-grid" style="display:flex;flex-direction:row;flex-wrap:wrap;align-items:stretch;justify-content:flex-start;padding:0;border-left:none;gap:clamp(50px,6vw,100px)">
       <a href="mailto:franfafian71@gmail.com" style="font-family:'Space Mono',monospace;font-size:clamp(11px,1vw,13px);letter-spacing:.15em;color:var(--text-m);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .3s;" onmouseover="this.style.color='#f0f0f0'" onmouseout="this.style.color='#7070a0'"><span style="color:var(--blue)">✉</span> franfafian71@gmail.com</a>
       <a href="https://www.linkedin.com/in/franciscofafian/" target="_blank" style="font-family:'Space Mono',monospace;font-size:clamp(11px,1vw,13px);letter-spacing:.15em;color:var(--text-m);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .3s;" onmouseover="this.style.color='#f0f0f0'" onmouseout="this.style.color='#7070a0'"><span style="color:var(--blue)">in</span> LinkedIn</a>
       <a href="https://www.instagram.com/franfafian_/" target="_blank" style="font-family:'Space Mono',monospace;font-size:clamp(11px,1vw,13px);letter-spacing:.15em;color:var(--text-m);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .3s;" onmouseover="this.style.color='#f0f0f0'" onmouseout="this.style.color='#7070a0'"><span style="color:var(--blue)">@</span> Instagram</a>
@@ -360,7 +1085,29 @@ document.querySelectorAll('.fu').forEach(el=>
   new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')})},{threshold:.1}).observe(el)
 );
 
-/* EFECTO RASCA Y GANA */
+/* ACORDEÓN DE SECCIONES — solo la flecha despliega */
+document.querySelectorAll('.ir-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const drawerId = btn.getAttribute('data-target');
+    const drawer = document.getElementById(drawerId);
+    const row = btn.closest('.idx-row');
+    const isOpen = row.classList.contains('open');
+
+    // Cierra todos los demás
+    document.querySelectorAll('.idx-row').forEach(r => r.classList.remove('open'));
+    document.querySelectorAll('.ir-toggle').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    document.querySelectorAll('.idx-drawer').forEach(d => d.classList.remove('open'));
+
+    // Abre/cierra el clickeado
+    if (!isOpen) {
+      row.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      drawer.classList.add('open');
+    }
+  });
+});
+
+
 (function(){
   const canvas = document.getElementById('reveal-canvas');
   const hint   = document.getElementById('photo-hint');
@@ -437,6 +1184,146 @@ document.querySelectorAll('.fu').forEach(el=>
   canvas.addEventListener('touchmove',e=>{if(painting){reveal(e);e.preventDefault()}},{passive:false});
   canvas.addEventListener('touchend',()=>painting=false);
 })();
-  
+
+/* DYNAMIC GLITCH GALLERY CYCLER */
+(function() {
+  const allProjects = [
+    { href: 'work-strokes.html', src: 'work-strokes_img_1.jpeg', tag: 'Poster Design / Graphic', title: 'The Strokes', ratioClass: 'poster' },
+    { href: 'work-cosmos.html', src: 'etiqueta-1.jpg', tag: 'Branding / Packaging', title: 'Cosmos Orion', ratioClass: 'short-rect' },
+    { href: 'work-embrace.html', src: 'work-embrace_img_1.jpeg', tag: 'Poster Design / Art Direction', title: 'Embrace The Future', ratioClass: 'square' },
+    { href: 'work-trex.html', src: 'trex-logo.png', tag: 'UI/UX / Mobile App', title: 'TREX App', ratioClass: 'tall' },
+    { href: 'work-whatfuture.html', src: 'work-whatfuture_img_1.jpeg', tag: 'Poster Design / Editorial', title: 'What About Future', ratioClass: 'poster' },
+    { href: 'work-suben.html', src: 'work-suben_img.jpg', tag: 'Sistema Morfológico / Gráfico', title: 'Sistema Morfológico', ratioClass: 'short-rect' },
+    { href: 'work-cosmos.html', src: 'etiqueta-2.jpg', tag: 'Branding / Packaging', title: 'Cosmos Cassiopeia', ratioClass: 'short-rect' },
+    { href: 'work-cosmos.html', src: 'etiqueta-3.jpg', tag: 'Branding / Packaging', title: 'Cosmos Lyra', ratioClass: 'short-rect' },
+    { href: 'work-starboy.html', src: 'work-starboy_img.jpg', tag: 'Cover Art / Diseño Digital', title: 'Starboy', ratioClass: 'square' },
+    { href: 'work-strokes.html', src: 'strokes-poster.png', tag: 'Poster Design / Graphic', title: 'The Strokes (Proceso)', ratioClass: 'poster' },
+    { href: 'work-trex.html', src: 'trex-wireframe-1.png', tag: 'UI/UX / Mobile App', title: 'TREX Splash (Proceso)', ratioClass: 'tall' },
+    { href: 'work-trex.html', src: 'trex-wireframe-2.png', tag: 'UI/UX / Mobile App', title: 'TREX Perfil (Proceso)', ratioClass: 'tall' },
+    { href: 'work-trex.html', src: 'trex-wireframe-3.png', tag: 'UI/UX / Mobile App', title: 'TREX Carreras (Proceso)', ratioClass: 'tall' },
+    { href: 'work-trex.html', src: 'trex-wireframe-4.png', tag: 'UI/UX / Mobile App', title: 'TREX Dashboard (Proceso)', ratioClass: 'tall' },
+    { href: 'work-cosmos.html', src: 'cosmos-label-1.jpg', tag: 'Branding / Packaging', title: 'Cosmos Orion (Proceso)', ratioClass: 'short-rect' },
+    { href: 'work-cosmos.html', src: 'cosmos-label-2.jpg', tag: 'Branding / Packaging', title: 'Cosmos Cassiopeia (Proceso)', ratioClass: 'short-rect' },
+    { href: 'work-cosmos.html', src: 'cosmos-label-3.jpg', tag: 'Branding / Packaging', title: 'Cosmos Lyra (Proceso)', ratioClass: 'short-rect' }
+  ];
+
+  const slotElements = [
+    {
+      card: document.getElementById('gallery-slot-1'),
+      img: document.getElementById('slot-img-1'),
+      tag: document.getElementById('slot-tag-1'),
+      title: document.getElementById('slot-title-1')
+    },
+    {
+      card: document.getElementById('gallery-slot-4'),
+      img: document.getElementById('slot-img-4'),
+      tag: document.getElementById('slot-tag-4'),
+      title: document.getElementById('slot-title-4')
+    },
+    {
+      card: document.getElementById('gallery-slot-5'),
+      img: document.getElementById('slot-img-5'),
+      tag: document.getElementById('slot-tag-5'),
+      title: document.getElementById('slot-title-5')
+    },
+    {
+      card: document.getElementById('gallery-slot-2'),
+      img: document.getElementById('slot-img-2'),
+      tag: document.getElementById('slot-tag-2'),
+      title: document.getElementById('slot-title-2')
+    },
+    {
+      card: document.getElementById('gallery-slot-3'),
+      img: document.getElementById('slot-img-3'),
+      tag: document.getElementById('slot-tag-3'),
+      title: document.getElementById('slot-title-3')
+    },
+    {
+      card: document.getElementById('gallery-slot-6'),
+      img: document.getElementById('slot-img-6'),
+      tag: document.getElementById('slot-tag-6'),
+      title: document.getElementById('slot-title-6')
+    }
+  ];
+
+  const activeProjects = [
+    allProjects[0], // Strokes
+    allProjects[1], // Cosmos Orion
+    allProjects[2], // Embrace
+    allProjects[3], // TREX App
+    allProjects[4], // What About Future
+    allProjects[6]  // Cosmos Cassiopeia
+  ];
+
+  const hiddenPool = [
+    allProjects[5], // Sistema Morfológico
+    allProjects[7], // Cosmos Lyra
+    allProjects[8], // Starboy
+    allProjects[9], // The Strokes (Proceso)
+    allProjects[10], // TREX Splash (Proceso)
+    allProjects[11], // TREX Perfil (Proceso)
+    allProjects[12], // TREX Carreras (Proceso)
+    allProjects[13], // TREX Dashboard (Proceso)
+    allProjects[14], // Cosmos Orion (Proceso)
+    allProjects[15], // Cosmos Cassiopeia (Proceso)
+    allProjects[16]  // Cosmos Lyra (Proceso)
+  ];
+
+  function glitchSwap(slotIndex) {
+    const slot = slotElements[slotIndex];
+    if (!slot || !slot.card) return;
+
+    // Trigger glitch styling
+    slot.card.classList.add('glitching');
+
+    // Midway through animation (150ms), swap data
+    setTimeout(() => {
+      const oldProj = activeProjects[slotIndex];
+      const poolIndex = Math.floor(Math.random() * hiddenPool.length);
+      const newProj = hiddenPool[poolIndex];
+
+      activeProjects[slotIndex] = newProj;
+      hiddenPool[poolIndex] = oldProj;
+
+      slot.card.href = newProj.href;
+      slot.img.src = newProj.src;
+      slot.img.alt = newProj.title;
+      slot.tag.textContent = newProj.tag;
+      slot.title.textContent = newProj.title;
+      // No se cambia el ratioClass para mantener el layout estable
+    }, 150);
+
+    // Remove glitch styling after animation ends (300ms)
+    setTimeout(() => {
+      slot.card.classList.remove('glitching');
+    }, 300);
+  }
+
+  // Glitch cards periodically at staggered intervals
+  function startCycling() {
+    setInterval(() => {
+      // Determine how many cards to glitch (e.g. 1 or 2 simultaneously)
+      const numToGlitch = Math.floor(Math.random() * 2) + 1; // 1 or 2
+      
+      // Shuffle indices [0, 1, 2, 3, 4, 5]
+      const indices = [0, 1, 2, 3, 4, 5];
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      
+      // Glitch the selected cards with a minor organic stagger
+      for (let i = 0; i < numToGlitch; i++) {
+        const idx = indices[i];
+        setTimeout(() => {
+          glitchSwap(idx);
+        }, i * 150); // 150ms stagger between cards
+      }
+    }, 2800); // Trigger a cycle swap every 2.8 seconds
+  }
+
+  // Wait a bit before starting
+  setTimeout(startCycling, 2000);
+})();
 </script>
 </body></html>

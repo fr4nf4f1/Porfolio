@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>TREX App — Francisco Fafian</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,900&family=Barlow:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Barlow+Condensed:ital,wght@0,700;0,900;1,900&family=Barlow:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -13,6 +13,7 @@
   --gray:#0d0d14;--gray2:#13131e;--gray3:#1e1e2e;--text-m:#7070a0;
   --fs-hero:clamp(60px,12vw,140px);--fs-big:clamp(40px,7vw,90px);
   --fs-label:clamp(10px,1.2vw,12px);
+  --side-pad: clamp(24px, 8vw, 120px);
 }
 html{scroll-behavior:smooth;background:var(--black)}
 body{font-family:'Barlow',sans-serif;color:var(--white);overflow-x:hidden}
@@ -20,13 +21,13 @@ body{font-family:'Barlow',sans-serif;color:var(--white);overflow-x:hidden}
 #pf{height:100%;width:0%;background:linear-gradient(to right,var(--blue),var(--cyan));transition:width .1s linear}
 nav{
   position:fixed;top:0;left:0;right:0;z-index:999;
-  padding:20px clamp(16px,6vw,100px);
+  padding:24px var(--side-pad);
   display:flex;align-items:center;justify-content:space-between;
   transition:background .4s;background:var(--black);
 }
 nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(26,86,255,.12)}
 .nav-logo{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.15em;
-  color:var(--white);text-decoration:none;display:flex;align-items:center;gap:8px;}
+  color:var(--white);text-decoration:none;display:flex;align-items:center;gap:24px;}
 .nav-logo::before{content:'';width:20px;height:1px;background:var(--blue)}
 .sec-label{font-family:'Space Mono',monospace;font-size:11px;
   letter-spacing:.3em;color:var(--blue);text-transform:uppercase;
@@ -39,25 +40,33 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
   border:1px solid rgba(255,255,255,.06);}
 
 
-.work-page{min-height:100svh;display:flex;flex-direction:column;padding-top:80px}
+.work-page{
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  padding-top:94px;
+  margin-left:clamp(280px,38%,480px);
+}
 /* Layout de dos columnas con IP sticky */
 .w-hero{
-  display:flex;align-items:flex-start;
-  min-height:calc(100svh - 80px);
+  margin-left:0;
+  display:flex;
+  align-items:flex-start;
+  min-height:calc(100svh - 94px);
   border-bottom:1px solid var(--gray3);
 }
 .ip{
   width:clamp(280px,38%,480px);flex-shrink:0;
-  position:sticky;top:80px;
-  height:calc(100svh - 80px);
-  overflow-y:auto;
+  position:fixed;
+  top:94px;
+  left:0;
+  height:calc(100svh - 94px);
+  overflow:hidden;
   display:flex;flex-direction:column;justify-content:center;
-  padding:clamp(40px,5vw,80px) clamp(20px,3vw,56px);
+  padding:clamp(40px,5vw,80px) clamp(20px,3vw,56px) clamp(40px,5vw,80px) var(--side-pad);
   background:var(--gray);border-right:1px solid var(--gray3);
+  z-index:10;
 }
-/* ocultar scrollbar del panel sticky */
-.ip::-webkit-scrollbar{display:none}
-.ip{-ms-overflow-style:none;scrollbar-width:none}
 .ip::before{
   content:attr(data-n);position:absolute;bottom:-.1em;left:-.05em;
   font-family:'Barlow Condensed',sans-serif;font-size:clamp(120px,20vw,220px);font-weight:900;
@@ -71,8 +80,15 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
   text-transform:uppercase;color:var(--blue);border:1px solid rgba(26,86,255,.35);padding:4px 12px;margin-bottom:20px}
 .w-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(36px,4.5vw,62px);font-weight:900;
   text-transform:uppercase;line-height:.95;color:var(--white);margin-bottom:16px}
-.w-title .l2{-webkit-text-stroke:1px rgba(240,240,240,.4);color:transparent}
+.w-title .l2{-webkit-text-stroke:none;color:var(--white)}
 .w-desc{font-size:clamp(13px,1.3vw,15px);line-height:1.75;color:var(--text-m);margin-bottom:20px}
+.h-highlight {
+  border-bottom: 2px solid var(--blue-l);
+  color: var(--white);
+  padding-bottom: 1px;
+  font-weight: 700 !important;
+  text-shadow: 0 0 8px rgba(77, 127, 255, 0.4);
+}
 .w-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
 .inspo{border-top:1px solid var(--gray3);padding-top:16px}
 .inspo-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.3em;
@@ -83,7 +99,7 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
 .wp{
   flex:1;position:relative;overflow:hidden;background:var(--black);
   display:flex;align-items:center;justify-content:center;
-  padding:clamp(20px,3vw,48px);
+  padding:clamp(20px,3vw,48px) var(--side-pad) clamp(20px,3vw,48px) clamp(20px,3vw,48px);
 }
 /* Panel derecho que tiene contenido extra debajo del video */
 .wp-scroll{
@@ -92,26 +108,27 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
 }
 .wp-scroll .wp-main{
   display:flex;align-items:center;justify-content:center;
-  padding:clamp(20px,3vw,48px);
+  padding:clamp(20px,3vw,48px) var(--side-pad) clamp(20px,3vw,48px) clamp(20px,3vw,48px);
   min-height:calc(100svh - 80px);
   position:relative;
 }
-.c-tl{position:absolute;top:14px;left:14px;width:22px;height:22px;
+.c-tl{position:absolute;top:-8px;left:-8px;width:22px;height:22px;
   border-top:1px solid var(--blue);border-left:1px solid var(--blue);z-index:3;pointer-events:none}
-.c-br{position:absolute;bottom:14px;right:14px;width:22px;height:22px;
+.c-br{position:absolute;bottom:-8px;right:-8px;width:22px;height:22px;
   border-bottom:1px solid var(--blue);border-right:1px solid var(--blue);z-index:3;pointer-events:none}
 .pdiv{position:absolute;top:0;bottom:0;left:0;width:1px;
   background:linear-gradient(to bottom,transparent,var(--blue),transparent);opacity:.35;z-index:5}
+.wp-container{position:relative;display:inline-block;max-width:100%;}
 .wp img{max-width:100%;max-height:80svh;object-fit:contain;display:block}
 /* Video principal */
 .main-video{
   width:100%;max-height:78svh;
   object-fit:contain;display:block;
-  border-radius:4px;
+  border-radius:8px;
 }
 /* Sección mapa del sitio */
 .sitemap-section{
-  padding:clamp(60px,8vw,100px) clamp(20px,3vw,48px);
+  padding:clamp(60px,8vw,100px) var(--side-pad);
   border-top:1px solid var(--gray3);
 }
 .sitemap-section h3{
@@ -131,11 +148,11 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
   object-fit: contain;
   display: block;
   border: 1px solid var(--gray3);
-  border-radius: 4px; /* Un pequeño borde redondeado para que haga juego con el video */
+  border-radius: 8px; /* Un pequeño borde redondeado para que haga juego con el video */
 }
 /* Nav entre páginas */
 .page-nav{display:flex;align-items:center;justify-content:space-between;
-  padding:clamp(32px,4vw,56px) clamp(16px,6vw,100px);
+  padding:clamp(32px,4vw,56px) var(--side-pad);
   border-top:1px solid var(--gray3);flex-wrap:wrap;gap:16px}
 .page-nav a{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;
   text-transform:uppercase;color:var(--text-m);text-decoration:none;
@@ -147,19 +164,41 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
   text-transform:uppercase;color:var(--text-m);text-decoration:none;
   border:1px solid var(--gray3);padding:10px 16px;transition:all .3s}
 .pn-home:hover{color:var(--white);border-color:var(--blue)}
-.ft-bar{display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:12px;border-top:1px solid var(--gray3);
-  padding:24px clamp(16px,6vw,100px);}
-.ft-c{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.15em;color:rgba(112,112,160,.35)}
+.ft-bar {
+  position: relative;
+  z-index: 20;
+  background: var(--black);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid var(--gray3);
+  padding: 24px var(--side-pad);
+}
+.ft-c {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .15em;
+  color: rgba(112,112,160,.35);
+}
 @media(max-width:768px){
-  .w-hero{flex-direction:column}
-  .ip{width:100%;border-right:none;border-bottom:1px solid var(--gray3);
-    position:relative;top:auto;height:auto;}
-  .wp,.wp-scroll .wp-main{min-height:50vw}
+  .work-page{margin-left:0}
+  .w-hero{flex-direction:column;min-height:auto}
+  .ip{
+    position:relative;
+    top:auto;
+    left:auto;
+    width:100%;
+    height:auto;
+    border-right:none;
+    border-bottom:1px solid var(--gray3);
+    padding: 40px var(--side-pad);
+  }
+  .wp,.wp-scroll .wp-main{min-height:50vw; padding: 30px var(--side-pad); }
 }
 
-
-.desc-veil{position:fixed;inset:0;z-index:200;background:rgba(6,6,8,.93);
+.desc-veil{position:fixed;inset:0;z-index:9999;background:rgba(6,6,8,.93);
   display:flex;align-items:center;justify-content:center;
   padding:clamp(16px,4vw,48px);transition:opacity .6s ease,visibility .6s}
 .desc-veil.hidden{opacity:0;visibility:hidden;pointer-events:none}
@@ -174,7 +213,7 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
 .dv-title{font-family:'Barlow Condensed',sans-serif;
   font-size:clamp(36px,6vw,72px);font-weight:900;text-transform:uppercase;
   line-height:.9;color:var(--white);margin-bottom:20px}
-.dv-title .l2{-webkit-text-stroke:1px rgba(240,240,240,.4);color:transparent}
+.dv-title .l2{-webkit-text-stroke:none;color:var(--white)}
 .dv-text{font-size:clamp(13px,1.3vw,15px);line-height:1.8;color:rgba(200,200,230,.8);margin-bottom:28px}
 .dv-btn{display:inline-flex;align-items:center;gap:12px;
   font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;
@@ -182,6 +221,334 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
   background:var(--blue);border:none;padding:14px 28px;cursor:pointer;transition:background .3s}
 .dv-btn:hover{background:var(--blue-l)}
 
+/* GLOBAL NUNITO TYPOGRAPHY STYLE */
+* {
+  font-family: 'Nunito', sans-serif !important;
+}
+
+/* Bold weight (700) for titles, headings, and labels */
+h1, h2, h3, h4, h5, h6,
+.h-name,
+.idx-heading,
+.ir-n,
+.ir-t,
+.ct-big,
+#contact::before,
+.sec-label,
+.h-tag,
+.nav-links a,
+.nav-cv-btn,
+.nav-logo,
+.w-title,
+.w-idx,
+.w-type,
+.inspo-lbl,
+.tag,
+.nav-back,
+.sec-title,
+.p-label,
+.p-title,
+.p-number,
+.ft-c,
+.sidebar-toggle,
+.playlist-title,
+.playlist-num,
+.playlist-track-name,
+.playlist-track-duration,
+.concept-label,
+.concept-title,
+.dv-lbl,
+.dv-title {
+  font-weight: 700 !important;
+}
+
+/* Regular weight (400) for body descriptions, links, and details */
+body,
+p,
+.h-desc,
+.ir-type,
+.ct-link,
+.ft-c,
+.photo-hint,
+.h-carousel-btn,
+.w-desc,
+.inspo-txt,
+.p-desc,
+.playlist-track-desc,
+.concept-desc,
+.sidebar-hint,
+.dv-text,
+.dv-btn {
+  font-weight: 400 !important;
+}
+/* Navbar Logo Constant Glitch */
+.nav-logo img {
+  animation: logo-glitch-constant 3.5s infinite steps(1) alternate;
+}
+@keyframes logo-glitch-constant {
+  0%, 86%, 100% { transform: translate(0, 0) skew(0deg); filter: brightness(0) invert(1); }
+  88% { transform: translate(1px, -1px) skew(1deg); filter: brightness(0) invert(1) drop-shadow(1px 0 var(--cyan)) drop-shadow(-1px 0 var(--blue)); }
+  90% { transform: translate(-1px, 1px) skew(-1deg); filter: brightness(0) invert(1) drop-shadow(-1px 0 var(--cyan)) drop-shadow(1px 0 var(--blue)); }
+  92% { transform: translate(0, 0) skew(0deg); filter: brightness(0) invert(1); }
+  94% { transform: translate(2px, 0) skew(2deg); filter: brightness(0) invert(1) drop-shadow(1.5px 0 var(--cyan)) drop-shadow(-1.5px 0 var(--blue)); }
+  96% { transform: translate(0, 0) skew(0deg); filter: brightness(0) invert(1); }
+}
+/* Subtle Button Glitch Effect on Hover */
+@media (hover: hover) {
+  .nav-cv-btn:hover,
+  .dv-btn:hover {
+    animation: btn-glitch-subtle 0.3s steps(2) infinite;
+  }
+}
+@keyframes btn-glitch-subtle {
+  0%, 100% {
+    transform: translate(0, 0) skew(0deg);
+    text-shadow: none;
+  }
+  20% {
+    transform: translate(-0.5px, 0.5px) skew(-0.3deg);
+    text-shadow: 0.5px 0 var(--cyan), -0.5px 0 var(--blue);
+  }
+  40% {
+    transform: translate(0.5px, -0.5px) skew(0.3deg);
+    text-shadow: -0.5px 0 var(--cyan), 0.5px 0 var(--blue);
+  }
+  60% {
+    transform: translate(0, 0) skew(0deg);
+    text-shadow: none;
+  }
+  80% {
+    transform: translate(-0.2px, -0.2px) skew(0.1deg);
+    text-shadow: 0.3px 0 var(--cyan), -0.3px 0 var(--blue);
+  }
+}
+
+/* SECCIÓN DE DETALLES Y TARJETAS INTERACTIVAS */
+.project-details-section {
+  padding: clamp(50px, 6.5vw, 80px) var(--side-pad);
+  border-top: 1px solid var(--gray3);
+  background: var(--gray);
+}
+.details-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+.color-system-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.color-card {
+  background: var(--black);
+  border: 1px solid var(--gray3);
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.color-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.color-card.active.verde-card {
+  border-color: rgba(34, 197, 94, 0.6);
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.15);
+}
+.color-card.active.negro-card {
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+.color-card.active.blanco-card {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+.color-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.color-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.color-card-details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease, margin-top 0.3s ease;
+  opacity: 0;
+  margin-top: 0;
+}
+.color-card.active .color-card-details {
+  max-height: 120px;
+  opacity: 1;
+  margin-top: 14px;
+}
+
+@media(max-width: 992px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+  /* Caja gris */
+  .btn-caja-gris {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--text-m);
+    border: 1px solid var(--gray3);
+    padding: 10px 16px;
+    text-decoration: none;
+    transition: all .3s;
+    display: inline-flex;
+    align-items: center;
+  }
+  .btn-caja-gris:hover {
+    color: var(--white);
+    border-color: var(--blue);
+  }
+
+  /* Nav adaptable */
+  .nav-escritorio { display: flex; width: 100%; justify-content: space-between; align-items: center; }
+  .nav-celular { display: none; }
+
+  @media (max-width: 768px) {
+    .nav-escritorio { display: none !important; }
+    .nav-celular { display: flex !important; width: 100%; justify-content: space-between; padding: 24px 16px !important; }
+    .page-nav { padding: 0 !important; }
+  }
+
+  /* INTERACCIÓN: RASTREADOR DE RENDIMIENTO DEPORTIVO HUD */
+  #trex-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    border-radius: 8px;
+  }
+  @media (min-width: 1025px) {
+    .wp-scroll {
+      flex-direction: row !important;
+      align-items: stretch;
+    }
+    .wp-scroll .wp-main {
+      flex: 1;
+      min-height: calc(100svh - 94px) !important;
+      border-right: 1px solid var(--gray3);
+      padding: clamp(20px, 2vw, 32px) !important;
+    }
+    .wp-scroll .sitemap-section {
+      flex: 1.2;
+      border-top: none !important;
+      padding: clamp(20px, 2vw, 40px) !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .wp-scroll .sitemap-section img {
+      max-width: 660px;
+    }
+  }
+  .process-accordion {
+    margin-top: 24px;
+    border: 1px solid var(--gray3);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .process-accordion:hover {
+    border-color: var(--blue-l);
+    box-shadow: 0 0 15px rgba(77, 127, 255, 0.15);
+  }
+  .process-trigger {
+    width: 100%;
+    padding: 16px 20px;
+    background: transparent;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    outline: none;
+    text-align: left;
+  }
+  .process-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    font-weight: 700;
+  }
+  .process-arrow {
+    color: var(--text-m);
+    font-size: 10px;
+    transition: transform 0.3s ease;
+  }
+  .process-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .process-content-inner {
+    padding: 0 20px 20px 20px;
+  }
+  .process-accordion.active .process-arrow {
+    transform: rotate(180deg);
+    color: var(--cyan);
+  }
+  .wireframes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+  @media (max-width: 768px) {
+    .wireframes-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+  }
+  .wf-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .wf-item img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--gray3);
+    background: var(--gray);
+    object-fit: contain;
+    transition: all 0.3s ease;
+  }
+  .wf-item img:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+  }
+  .wf-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--text-m);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
 </style>
 </head>
 <body>
@@ -190,29 +557,15 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
 
 <nav id="nav">
   <a class="nav-logo" href="index.html">
-    <img src="Logo.png" alt="Francisco Fafian" style="height:32px;width:auto;filter:brightness(0) invert(1)">
+    <img src="Logo.png" alt="Francisco Fafian" style="height:46px;width:auto;filter:brightness(0) invert(1)">
   </a>
-  <div style="position:fixed;top:0;right:clamp(16px,6vw,100px);z-index:500;display:flex;align-items:center;gap:24px;height:72px;">
-    <a href="index.html#works-index" style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#7070a0;text-decoration:none;" onmouseover="this.style.color='#f0f0f0'" onmouseout="this.style.color='#7070a0'">Proyectos</a>
-    <a href="index.html#contact" style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#7070a0;text-decoration:none;" onmouseover="this.style.color='#f0f0f0'" onmouseout="this.style.color='#7070a0'">Contactame</a>
+  <div style="position:fixed;top:0;right:var(--side-pad);z-index:500;display:flex;align-items:center;gap:24px;height:94px;">
+    <a href="index.html#works-index" style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7070a0;text-decoration:none;" onmouseover="this.style.color='#f0f0f0'" onmouseout="this.style.color='#7070a0'">Proyectos</a>
+    <a href="index.html#contact" style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7070a0;text-decoration:none;" onmouseover="this.style.color='#f0f0f0'" onmouseout="this.style.color='#7070a0'">Contactame</a>
   </div>
 </nav>
 
 
-<!-- VELO DESCRIPTIVO -->
-<div class="desc-veil" id="veil">
-  <div class="dv-inner">
-    <div class="dv-bg" style="background:linear-gradient(135deg,#0a2ecc,#060608)"></div>
-    <div class="dv-content">
-      <div class="dv-tag">Diseño de App · 2025</div>
-      <div class="dv-title">TREX<span class="l2"><br>APP</span></div>
-      <p class="dv-text">Aplicación móvil diseñada para corredores. En ella podés registrar y ver tus entrenamientos, anotarte a carreras y conectar con tu entrenador. El diseño busca ser tan dinámico como quien la usa — limpio, rápido y orientado a la acción.</p>
-      <button class="dv-btn" onclick="document.getElementById('veil').classList.add('hidden');startVideo()">Ver el trabajo →</button>
-    </div>
-  </div>
-</div>
-
-<!-- CONTENIDO -->
 <div class="work-page">
   <div class="w-hero">
 
@@ -222,17 +575,13 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
         <div class="w-idx">01 / 01</div>
         <span class="w-type">Diseño de Aplicación</span>
         <h2 class="w-title">TREX<br><span class="l2">APP</span></h2>
-        <p class="w-desc">App mobile para corredores. Registrá tus entrenamientos, anotate a carreras y conectá con tu entrenador — todo en un mismo lugar. El sistema de diseño prioriza la velocidad de lectura y la acción inmediata.</p>
+        <p class="w-desc">Aplicación móvil diseñada para corredores que prioriza la <span class="h-highlight">velocidad de lectura</span> y la <span class="h-highlight">acción inmediata</span>.</p>
         <div class="w-tags">
           <span class="tag">Figma</span>
-          <span class="tag">UI Design</span>
-          <span class="tag">UX</span>
-          <span class="tag">Mobile</span>
+          <span class="tag">Diseño de UI</span>
+          <span class="tag">Experiencia de usuario (UX)</span>
+          <span class="tag">Aplicación móvil</span>
           <span class="tag">Prototipo</span>
-        </div>
-        <div class="inspo">
-          <div class="inspo-lbl">Referencia</div>
-          <p class="inspo-txt">Strava y Nike Run Club como referentes de UX, con una identidad visual más agresiva y editorial — el diseño corre a la misma velocidad que el usuario.</p>
         </div>
       </div>
     </div>
@@ -241,19 +590,23 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
     <div class="wp-scroll">
 
       <!-- VIDEO -->
-      <div class="wp-main">
-        <div class="pdiv"></div><div class="c-tl"></div><div class="c-br"></div>
-        <video id="trex-video" class="main-video"
-          src="Video_TREX__para_porfolio_.MP4"
-          muted loop playsinline
-          style="opacity:0;transition:opacity .8s;">
-        </video>
+      <div class="wp-main" id="wp-panel">
+        <div class="pdiv"></div>
+        <div class="wp-container">
+          <div class="c-tl"></div>
+          <div class="c-br"></div>
+          <video id="trex-video" class="main-video"
+            src="Video_TREX__para_porfolio_.MP4"
+            muted loop playsinline
+            style="opacity:0;transition:opacity .8s;">
+          </video>
+        </div>
       </div>
 
 <!-- MAPA DEL SITIO -->
       <div class="sitemap-section fu">
         <div class="sec-label" style="margin-bottom:12px">Arquitectura</div>
-        <h3>MAPA DEL <span style="-webkit-text-stroke:1px rgba(240,240,240,.4);color:transparent">SITIO</span></h3>
+        <h3>MAPA DEL <span style="color:var(--white)">SITIO</span></h3>
         <p class="sub">Estructura de navegación · Flujo de pantallas</p>
         
         <img src="user-flow.jpg" alt="User flow y arquitectura de TREX App">
@@ -262,22 +615,156 @@ nav.sc{background:rgba(6,6,8,.92);backdrop-filter:blur(16px);border-bottom:1px s
     </div><!-- /wp-scroll -->
   </div><!-- /w-hero -->
 
-<div class="page-nav" style="display: flex; justify-content: space-between; align-items: center; padding: clamp(32px,4vw,56px) clamp(16px,6vw,100px); border-top: 1px solid var(--gray3);">
-  
-  <!-- Botón Izquierda: Redirige a Cosmos con el estilo de caja gris -->
-  <a href="work-strokes.html" class="pn-home">
-    ← SECCIÓN ANTERIOR
-  </a>
-  
-  <!-- Botón Índice: Tal cual estaba -->
-  <a href="index.html#works-index" class="pn-home">Índice</a>
-</div>
+<section class="project-details-section fu">
+  <div class="details-grid">
+    
+    <!-- COLUMNA IZQUIERDA: Concepto y Desarrollo -->
+    <div>
+      <div class="sec-label" style="margin-bottom: 16px;">El Proceso</div>
+      <h3 style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 900; text-transform: uppercase; margin-bottom: 20px; line-height: 1;">CONCEPTO Y <span style="color: var(--white);">DESARROLLO</span></h3>
+      <p style="font-size: clamp(14px, 1.2vw, 15px); line-height: 1.8; color: var(--text-m); margin-bottom: 16px;">
+        El diseño de interfaz y la experiencia de usuario para <span class="h-highlight">TREX App</span> se enfoca en la claridad del dato en situaciones de alto rendimiento físico. Tomando a <span class="h-highlight">Strava y Nike Run Club</span> como referentes de UX, el sistema está pensado para que el usuario registre sus entrenamientos, se anote a carreras y conecte con su entrenador de forma simple, priorizando la velocidad de lectura y la acción inmediata de un solo vistazo rápido.
+      </p>
+      <p style="font-size: clamp(14px, 1.2vw, 15px); line-height: 1.8; color: var(--text-m);">
+        La identidad busca transmitir dinamismo con una <span class="h-highlight">identidad visual agresiva y editorial</span>. A través de un contraste entre el negro profundo del fondo y el verde vibrante de acento, la aplicación emula el asfalto de la ciudad y la energía del corredor, logrando que el diseño corra a la misma velocidad que el deportista y manteniendo la usabilidad nocturna en niveles óptimos.
+      </p>
+      <!-- SECCIÓN: PROCESO -->
+      <div class="process-static-section" style="margin-top: 32px;">
+        <div class="sec-label" style="margin-bottom: 12px;">Wireframes / Proceso de Diseño</div>
+        <div class="wireframes-grid">
+          <div class="wf-item">
+            <img src="trex-wireframe-1.png" alt="Wireframe 1 - Splash / Carga">
+            <span class="wf-label">01 / Splash</span>
+          </div>
+          <div class="wf-item">
+            <img src="trex-wireframe-2.png" alt="Wireframe 2 - Menú / Perfil">
+            <span class="wf-label">02 / Perfil</span>
+          </div>
+          <div class="wf-item">
+            <img src="trex-wireframe-3.png" alt="Wireframe 3 - Carrera">
+            <span class="wf-label">03 / Carreras</span>
+          </div>
+          <div class="wf-item">
+            <img src="trex-wireframe-4.png" alt="Wireframe 4 - Dashboard">
+            <span class="wf-label">04 / Dashboard</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA: Sistema Cromático (Acordeón) -->
+    <div>
+      <div class="sec-label" style="margin-bottom: 16px;">Sistema Cromático</div>
+      <h3 style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 900; text-transform: uppercase; margin-bottom: 20px; line-height: 1;">PALETA DE <span style="color: var(--white);">COLORES</span></h3>
+      
+      <div class="color-system-container">
+        
+        <!-- Verde Flúor -->
+        <div class="color-card verde-card" style="--card-color: #22c55e;" onclick="toggleColorCard(0)">
+          <div class="color-card-header">
+            <div class="color-circle" style="background: linear-gradient(135deg, #16a34a, #22c55e, #bbf7d0); box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);"></div>
+            <div>
+              <div style="font-family: 'Space Mono', monospace; font-size: 10px; color: #22c55e; letter-spacing: 0.1em; text-transform: uppercase;">01 / ENERGÍA Y ACCIÓN</div>
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; color: var(--white);">Verde Flúor</div>
+              <div style="font-family: 'Space Mono', monospace; font-size: 10px; color: var(--text-m);">#16A34A · #22C55E · #BBF7D0</div>
+            </div>
+          </div>
+          <div class="color-card-details">
+            <p style="font-size: 13px; color: var(--text-m); line-height: 1.5; margin-bottom: 10px;">
+              Representa la acción inmediata, la vitalidad del deporte y el punto focal de interacción en toda la interfaz.
+            </p>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <span style="font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(255, 255, 255, 0.5);">
+                CMYK: 63 · 0 · 84 · 0
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Negro Carbono -->
+        <div class="color-card negro-card" style="--card-color: #09090b;" onclick="toggleColorCard(1)">
+          <div class="color-card-header">
+            <div class="color-circle" style="background: linear-gradient(135deg, #09090b, #18181b, #27272a); box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);"></div>
+            <div>
+              <div style="font-family: 'Space Mono', monospace; font-size: 10px; color: #a1a1aa; letter-spacing: 0.1em; text-transform: uppercase;">02 / CONTRASTE Y SOPORTE</div>
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; color: var(--white);">Negro Carbono</div>
+              <div style="font-family: 'Space Mono', monospace; font-size: 10px; color: var(--text-m);">#09090B · #18181B · #27272A</div>
+            </div>
+          </div>
+          <div class="color-card-details">
+            <p style="font-size: 13px; color: var(--text-m); line-height: 1.5; margin-bottom: 10px;">
+              El fondo oscuro disminuye la fatiga ocular del corredor durante entrenamientos nocturnos y resalta los datos activos.
+            </p>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <span style="font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(255, 255, 255, 0.5);">
+                CMYK: 75 · 68 · 67 · 90
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blanco Puro -->
+        <div class="color-card blanco-card" style="--card-color: #ffffff;" onclick="toggleColorCard(2)">
+          <div class="color-card-header">
+            <div class="color-circle" style="background: linear-gradient(135deg, #ffffff, #f4f4f5, #e4e4e7); box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);"></div>
+            <div>
+              <div style="font-family: 'Space Mono', monospace; font-size: 10px; color: #ffffff; letter-spacing: 0.1em; text-transform: uppercase;">03 / CLARIDAD Y LECTURA</div>
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; color: var(--white);">Blanco Puro</div>
+              <div style="font-family: 'Space Mono', monospace; font-size: 10px; color: var(--text-m);">#FFFFFF · #F4F4F5 · #E4E4E7</div>
+            </div>
+          </div>
+          <div class="color-card-details">
+            <p style="font-size: 13px; color: var(--text-m); line-height: 1.5; margin-bottom: 10px;">
+              Utilizado en tipografía para garantizar la máxima legibilidad de números y métricas clave en pleno movimiento.
+            </p>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <span style="font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(255, 255, 255, 0.5);">
+                CMYK: 0 · 0 · 0 · 0
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div id="navegacion-proyectos" class="page-nav">
+
+  <!-- ====== VISTA COMPUTADORA ====== -->
+  <div class="nav-escritorio">
+
+    <!-- Izquierda: Sección anterior en caja gris -->
+    <a href="work-starboy.html" class="btn-caja-gris">
+      ← Sección anterior
+    </a>
+
+    <!-- Derecha: Índice en caja gris -->
+    <a href="index.html#works-index" class="btn-caja-gris">
+      Índice →
+    </a>
+
+  </div>
+
+  <!-- ====== VISTA CELULAR ====== -->
+  <div class="nav-celular">
+    <a href="work-starboy.html" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-m);text-decoration:none;">
+      ← Sección anterior
+    </a>
+    <a href="index.html#works-index" class="btn-caja-gris">
+      Índice →
+    </a>
+  </div>
+
+</div> <!-- Cierra .page-nav -->
+</div> <!-- Cierra .work-page -->
   
   <div class="ft-bar">
     <span class="ft-c">© 2025 Francisco Fafian — Portfolio</span>
     <span class="ft-c">Buenos Aires, Argentina</span>
   </div>
-</div>
 
 <script>
 
@@ -309,5 +796,141 @@ new IntersectionObserver(function(entries){
     else { v.pause(); }
   });
 }, {threshold:0.3}).observe(document.querySelector('.wp-main') || document.body);
+
+function toggleColorCard(index) {
+  const cards = document.querySelectorAll('.color-card');
+  cards.forEach((card, i) => {
+    if (i === index) {
+      card.classList.toggle('active');
+    } else {
+      card.classList.remove('active');
+    }
+  });
+}
+
+// INTERACTIVIDAD: RASTREADOR DE RENDIMIENTO DEPORTIVO (HUD & RUNNING PATH)
+(function() {
+  const panel = document.getElementById('wp-panel');
+  if (!panel) return;
+  const container = panel.querySelector('.wp-container');
+  if (!container) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'trex-canvas';
+  container.appendChild(canvas);
+
+  const ctx = canvas.getContext('2d');
+  let active = false;
+  let mouseX = 0, mouseY = 0;
+  let targetX = 0, targetY = 0;
+
+  // Cola de puntos para dibujar la ruta del corredor que se desvanece
+  const trail = [];
+  const maxTrailPoints = 35;
+
+  function resize() {
+    canvas.width = container.clientWidth;
+    canvas.height = container.clientHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  const video = container.querySelector('video');
+  if (video) {
+    video.addEventListener('loadedmetadata', resize);
+  }
+
+  container.addEventListener('mouseenter', () => {
+    active = true;
+    resize();
+  });
+
+  container.addEventListener('mouseleave', () => {
+    active = false;
+    trail.length = 0; // Limpiar ruta al salir
+  });
+
+  container.addEventListener('mousemove', (e) => {
+    const rect = container.getBoundingClientRect();
+    targetX = e.clientX - rect.left;
+    targetY = e.clientY - rect.top;
+  });
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    mouseX += (targetX - mouseX) * 0.15;
+    mouseY += (targetY - mouseY) * 0.15;
+
+    const now = Date.now();
+
+    if (active) {
+      // Registrar punto en la cola
+      trail.push({ x: mouseX, y: mouseY, time: now });
+      if (trail.length > maxTrailPoints) {
+        trail.shift();
+      }
+
+      // 1. Dibujar el camino del corredor (Glow Trail de ruta GPS)
+      if (trail.length > 1) {
+        ctx.strokeStyle = 'rgba(34, 197, 94, 0.75)'; // Verde flúor
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = 'rgba(34, 197, 94, 0.8)';
+        
+        ctx.beginPath();
+        ctx.moveTo(trail[0].x, trail[0].y);
+        for (let i = 1; i < trail.length; i++) {
+          ctx.lineTo(trail[i].x, trail[i].y);
+        }
+        ctx.stroke();
+        
+        // Reset shadow
+        ctx.shadowBlur = 0;
+      }
+
+      // 2. Mira deportiva GPS con cruz
+      ctx.strokeStyle = 'rgba(34, 197, 94, 0.85)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(mouseX, mouseY, 16, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(mouseX - 24, mouseY); ctx.lineTo(mouseX - 8, mouseY);
+      ctx.moveTo(mouseX + 8, mouseY); ctx.lineTo(mouseX + 24, mouseY);
+      ctx.moveTo(mouseX, mouseY - 24); ctx.lineTo(mouseX, mouseY - 8);
+      ctx.moveTo(mouseX, mouseY + 8); ctx.lineTo(mouseX, mouseY + 24);
+      ctx.stroke();
+
+      // Fondo oscuro sutil para legibilidad del HUD
+      ctx.fillStyle = 'rgba(9, 9, 11, 0.75)'; // Carbon Black
+      ctx.fillRect(mouseX + 16, mouseY - 30, 92, 44);
+
+      // 3. Texto del HUD (Métricas en tiempo real)
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.95)'; // Blanco Puro
+      ctx.font = '8px "Space Mono", monospace';
+      ctx.textAlign = 'left';
+
+      // Ritmo cardíaco fluctuante
+      const hr = Math.floor(138 + Math.sin(now * 0.003) * 6 + Math.random() * 2);
+      // Pace oscilante
+      const paceSec = Math.floor(25 + Math.sin(now * 0.001) * 5);
+      
+      ctx.fillText(`GPS: ACTIVE`, mouseX + 22, mouseY - 20);
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.95)'; // Verde flúor para métricas activas
+      ctx.fillText(`HR: ${hr} BPM`, mouseX + 22, mouseY - 10);
+      ctx.fillText(`PACE: 4'${paceSec}"/KM`, mouseX + 22, mouseY);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+      ctx.fillText(`DIST: 5.62 KM`, mouseX + 22, mouseY + 10);
+    }
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
 </script>
 </body></html>
